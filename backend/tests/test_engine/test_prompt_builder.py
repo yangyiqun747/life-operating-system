@@ -8,6 +8,8 @@ Covers:
   - History truncation respects the cap (keeps most recent turns).
   - Empty history is handled.
   - Invalid roles in history are filtered out.
+  - State and strategy injection (Sprint 3.4).
+  - Backward compatibility when state/strategy are None.
 """
 
 from __future__ import annotations
@@ -15,6 +17,16 @@ from __future__ import annotations
 import pytest
 
 from engine.prompt.builder import PromptBuilder
+from engine.state.manager import (
+    REFLECTION,
+    UNDERSTANDING,
+    ConversationState,
+)
+from engine.strategy.selector import (
+    EXPLORING,
+    REFLECTING,
+    Strategy,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -161,3 +173,259 @@ def test_empty_content_entries_are_dropped(fake_persona_manager):
     # system + 1 kept history + 1 current
     assert len(messages) == 3
     assert messages[1] == {"role": "user", "content": "keep"}
+
+
+# ---------------------------------------------------------------------------
+# State and strategy injection (Sprint 3.4)
+# ---------------------------------------------------------------------------
+
+
+def _make_state(stage=UNDERSTANDING, turn_count=3, confidence=0.6):
+    """Build a ConversationState for testing."""
+    return ConversationState(
+        stage=stage,
+        turn_count=turn_count,
+        confidence=confidence,
+        signals={"themes": ["work"]},
+    )
+
+
+def _make_strategy(name=EXPLORING, guidance="探索用户的感受", priority=10):
+    """Build a Strategy for testing."""
+    return Strategy(name=name, guidance=guidance, priority=priority)
+
+
+def test_state_injection_adds_stage_to_system_prompt(fake_persona_manager):
+    """When state + strategy are provided, the state stage appears in
+    the system prompt."""
+    builder = PromptBuilder(fake_persona_manager)
+    state = _make_state(stage=REFLECTION, turn_count=5)
+    strategy = _make_strategy(name=REFLECTING, guidance="用试探性语言回应")
+
+    messages = builder.build("你怎么看", history=[], state=state, strategy=strategy)
+
+    system_content = messages[0]["content"]
+    assert "REFLECTION" in system_content
+    assert "Conversation Context" in system_content
+
+
+def test_strategy_injection_adds_name_to_system_prompt(fake_persona_manager):
+    """When state + strategy are provided, the strategy name appears in
+    the system prompt."""
+    builder = PromptBuilder(fake_persona_manager)
+    state = _make_state()
+    strategy = _make_strategy(name=EXPLORING, guidance="探索用户的感受")
+
+    messages = builder.build("我最近压力大", history=[], state=state, strategy=strategy)
+
+    system_content = messages[0]["content"]
+    assert "EXPLORING" in system_content
+    assert "探索用户的感受" in system_content
+
+
+def test_both_state_and_strategy_appear_correctly(fake_persona_manager):
+    """When both are provided, the system prompt contains identity +
+    principles + state stage + strategy name + strategy guidance, in
+    that order."""
+    builder = PromptBuilder(fake_persona_manager)
+    state = _make_state(stage=UNDERSTANDING, turn_count=3)
+    strategy = _make_strategy(
+        name=EXPLORING,
+        guidance="本回合策略：探索。请提出一个开放式问题。",
+    )
+
+    messages = builder.build("test", history=[], state=state, strategy=strategy)
+    system_content = messages[0]["content"]
+
+    # The persona content (identity + principles) should come first.
+    assert "测试版 Hope" in system_content
+
+    # The context section should come after the persona.
+    persona_end = system_content.index("测试版 Hope")
+    context_start = system_content.index("Conversation Context")
+    assert context_start > persona_end
+
+    # State, strategy name, and guidance should all be present.
+    assert "UNDERSTANDING" in system_content
+    assert "EXPLORING" in system_content
+    assert "本回合策略：探索" in system_content
+
+    # Verify ordering: State before Strategy before Guidance.
+    state_pos = system_content.index("UNDERSTANDING")
+    strategy_pos = system_content.index("EXPLORING")
+    guidance_pos = system_content.index("本回合策略：探索")
+    assert state_pos < strategy_pos < guidance_pos
+
+
+def test_none_state_preserves_sprint2_behavior(fake_persona_manager):
+    """When state is None (even if strategy is provided), the system
+    prompt must be identical to Sprint 2 (no context section)."""
+    builder = PromptBuilder(fake_persona_manager)
+    strategy = _make_strategy()
+
+    messages_with_none = builder.build("test", history=[], state=None, strategy=strategy)
+    messages_sprint2 = builder.build("test", history=[])
+
+    assert messages_with_none == messages_sprint2
+    assert "Conversation Context" not in messages_with_none[0]["content"]
+
+
+def test_none_strategy_preserves_sprint2_behavior(fake_persona_manager):
+    """When strategy is None (even if state is provided), the system
+    prompt must be identical to Sprint 2 (no context section)."""
+    builder = PromptBuilder(fake_persona_manager)
+    state = _make_state()
+
+    messages_with_none = builder.build("test", history=[], state=state, strategy=None)
+    messages_sprint2 = builder.build("test", history=[])
+
+    assert messages_with_none == messages_sprint2
+    assert "Conversation Context" not in messages_with_none[0]["content"]
+
+
+def test_both_none_preserves_sprint2_behavior(fake_persona_manager):
+    """When both state and strategy are None, Sprint 2 behavior is
+    preserved exactly."""
+    builder = PromptBuilder(fake_persona_manager)
+
+    messages_default = builder.build("test", history=[], state=None, strategy=None)
+    messages_sprint2 = builder.build("test", history=[])
+
+    assert messages_default == messages_sprint2
+
+
+def test_context_section_has_expected_format(fake_persona_manager):
+    """The context section should follow the specified format with
+    'Conversation Context:', 'State:', 'Strategy:', 'Guidance:' labels."""
+    builder = PromptBuilder(fake_persona_manager)
+    state = _make_state(stage=UNDERSTANDING)
+    strategy = _make_strategy(name=EXPLORING, guidance="探索指引内容")
+
+    messages = builder.build("msg", history=[], state=state, strategy=strategy)
+    system_content = messages[0]["content"]
+
+    assert "Conversation Context:" in system_content
+    assert "State:" in system_content
+    assert "Strategy:" in system_content
+    assert "Guidance:" in system_content
+    assert "UNDERSTANDING" in system_content
+    assert "EXPLORING" in system_content
+    assert "探索指引内容" in system_content
+
+
+def test_history_ordering_unchanged_with_state_and_strategy(fake_persona_manager):
+    """When state/strategy are provided, the history ordering must still
+    be: system → history (oldest first) → current message."""
+    builder = PromptBuilder(fake_persona_manager)
+    history = [
+        {"role": "user", "content": "第一句"},
+        {"role": "assistant", "content": "回应"},
+        {"role": "user", "content": "第二句"},
+        {"role": "assistant", "content": "回应2"},
+    ]
+    state = _make_state()
+    strategy = _make_strategy()
+
+    messages = builder.build("第三句", history, state=state, strategy=strategy)
+
+    # system + 4 history + 1 current = 6
+    assert len(messages) == 6
+    assert messages[0]["role"] == "system"
+    assert messages[1] == {"role": "user", "content": "第一句"}
+    assert messages[2] == {"role": "assistant", "content": "回应"}
+    assert messages[3] == {"role": "user", "content": "第二句"}
+    assert messages[4] == {"role": "assistant", "content": "回应2"}
+    assert messages[5] == {"role": "user", "content": "第三句"}
+
+
+def test_single_system_message_with_state_and_strategy(fake_persona_manager):
+    """Even with state/strategy injected, there must still be exactly
+    one system message at index 0 — not split into multiple."""
+    builder = PromptBuilder(fake_persona_manager)
+    state = _make_state()
+    strategy = _make_strategy()
+
+    messages = builder.build("msg", history=[
+        {"role": "user", "content": "a"},
+        {"role": "assistant", "content": "b"},
+    ], state=state, strategy=strategy)
+
+    system_count = sum(1 for m in messages if m["role"] == "system")
+    assert system_count == 1
+
+
+def test_truncation_still_works_with_state_and_strategy(fake_persona_manager):
+    """History truncation must still function when state/strategy are
+    provided."""
+    builder = PromptBuilder(fake_persona_manager)
+    history = [
+        {"role": "user" if i % 2 == 0 else "assistant", "content": str(i)}
+        for i in range(30)
+    ]
+    state = _make_state()
+    strategy = _make_strategy()
+
+    messages = builder.build(
+        "current", history, max_history_turns=5, state=state, strategy=strategy
+    )
+
+    # system + 5 history + 1 current = 7
+    assert len(messages) == 7
+    kept = messages[1:-1]
+    assert [m["content"] for m in kept] == ["25", "26", "27", "28", "29"]
+
+
+def test_prompt_builder_remains_stateless(fake_persona_manager):
+    """Calling build() twice with the same inputs (including state and
+    strategy) must produce identical output — no internal state mutation."""
+    builder = PromptBuilder(fake_persona_manager)
+    state = _make_state()
+    strategy = _make_strategy()
+
+    m1 = builder.build("test", history=[], state=state, strategy=strategy)
+    m2 = builder.build("test", history=[], state=state, strategy=strategy)
+
+    assert m1 == m2
+
+
+def test_prompt_builder_stateless_across_different_calls(fake_persona_manager):
+    """A call with state/strategy must not affect a subsequent call
+    without them — no cross-talk."""
+    builder = PromptBuilder(fake_persona_manager)
+    state = _make_state()
+    strategy = _make_strategy()
+
+    # First call WITH state/strategy
+    messages_enriched = builder.build("test", history=[], state=state, strategy=strategy)
+    assert "Conversation Context" in messages_enriched[0]["content"]
+
+    # Second call WITHOUT state/strategy — should be Sprint 2 behavior
+    messages_plain = builder.build("test", history=[])
+    assert "Conversation Context" not in messages_plain[0]["content"]
+
+
+def test_works_with_real_state_and_strategy_objects(fake_persona_manager):
+    """Integration smoke test: use real StateManager + StrategySelector
+    output and verify it flows through PromptBuilder correctly."""
+    from engine.state.manager import StateManager
+    from engine.strategy.selector import StrategySelector
+
+    history = [
+        {"role": "user", "content": "你好"},
+        {"role": "assistant", "content": "你好呀。"},
+        {"role": "user", "content": "最近不太顺"},
+        {"role": "assistant", "content": "我在听。"},
+    ]
+    message = "我最近工作压力很大，每天加班到十一二点"
+
+    state = StateManager().assess(message, history)
+    strategy = StrategySelector().select(state, message)
+
+    builder = PromptBuilder(fake_persona_manager)
+    messages = builder.build(message, history, state=state, strategy=strategy)
+
+    system_content = messages[0]["content"]
+    assert state.stage in system_content  # "UNDERSTANDING"
+    assert strategy.name in system_content  # "EXPLORING"
+    assert strategy.guidance in system_content
+    assert messages[-1] == {"role": "user", "content": message}
