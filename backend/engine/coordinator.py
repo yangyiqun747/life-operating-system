@@ -2,26 +2,42 @@
 Hope Engine — the product's intelligence layer.
 
 Public API:
-    HopeEngine — orchestrates persona → prompt → provider → validator.
+    HopeEngine — orchestrates state → strategy → prompt → provider → validator.
     hope_engine — process-wide singleton used by ConversationService.
 
-Architecture (Sprint 2):
-    ┌─────────────────────────────────────────────────────────────┐
-    │ HopeEngine.generate(message, history)                       │
-    │                                                             │
-    │  PersonaManager ─┐                                          │
-    │                  ├─→ PromptBuilder.build() ──→ messages     │
-    │                  │                                 │        │
-    │                  │                                 ▼        │
-    │                  │              LLMProvider.generate()      │
-    │                  │                                 │        │
-    │                  │                                 ▼        │
-    │                  │              ResponseValidator.validate │
-    │                  │                                 │        │
-    │                  └─────────────────────────────────┴──► str │
-    └─────────────────────────────────────────────────────────────┘
+Architecture (Sprint 3, after Phase 3.5):
+    ┌──────────────────────────────────────────────────────────────────┐
+    │ HopeEngine.generate(message, history)                            │
+    │                                                                  │
+    │  Step 1+2: StateManager.assess(message, history) → ConversationState
+    │                                                                  │
+    │  Step 3:   StrategySelector.select(state, message) → Strategy    │
+    │                                                                  │
+    │  PersonaManager ─┐                                               │
+    │                  ├─→ PromptBuilder.build(                        │
+    │                  │       message, history,                       │
+    │                  │       state=state, strategy=strategy          │
+    │                  │   ) ──→ messages                              │
+    │                  │                                 │             │
+    │                  │                                 ▼             │
+    │                  │              LLMProvider.generate()           │
+    │                  │                                 │             │
+    │                  │                                 ▼             │
+    │                  │              ResponseValidator.validate      │
+    │                  │                                 │             │
+    │                  └─────────────────────────────────┴──► str     │
+    └──────────────────────────────────────────────────────────────────┘
 
-Boundaries (Sprint 2 contract — must not be violated):
+The 7-stage workflow (now fully wired):
+    1. Conversation Understanding  ← StateManager (merged with step 2)
+    2. State ID                    ← StateManager
+    3. Strategy Selection          ← StrategySelector
+    4. Context Assembly            ← PromptBuilder
+    5. Prompt Construction         ← PromptBuilder
+    6. AI Generation               ← LLMProvider
+    7. Response Validation         ← ResponseValidator
+
+Boundaries (Sprint 2 contract — still in force):
     HopeEngine MUST NOT:
       - access the database
       - manage user sessions
@@ -30,9 +46,11 @@ Boundaries (Sprint 2 contract — must not be violated):
     HopeEngine only receives: message + history
     HopeEngine only returns:   response text
 
-Deferred to later sprints (do NOT implement here in Sprint 2):
-    - Conversation State Manager (state/manager.py)        → Sprint 3
-    - Strategy Selector (strategy/selector.py)             → Sprint 3
+    State and strategy are computed *inside* generate() — the caller
+    (ConversationService) is unaware they exist. This keeps the public
+    signature `generate(message, history) → str` unchanged from Sprint 2.
+
+Deferred to later sprints:
     - Memory System, Reflection Engine, Growth Mirror      → V1+
 """
 
@@ -46,6 +64,8 @@ from engine.persona.manager import PersonaManager
 from engine.prompt.builder import PromptBuilder
 from engine.provider.base import LLMProvider, ProviderError
 from engine.provider.mock import MockProvider
+from engine.state.manager import StateManager
+from engine.strategy.selector import StrategySelector
 from engine.validator.response import ResponseValidator, ValidationResult
 
 logger = logging.getLogger(__name__)
@@ -61,17 +81,19 @@ _PROVIDER_FAILURE_FALLBACK = (
 class HopeEngine:
     """The cognitive operating system for Project Hope.
 
-    Orchestrates the 7-stage workflow (Sprint 2 subset):
-        1. (deferred) Conversation Understanding        → Sprint 3
-        2. (deferred) State ID                          → Sprint 3
-        3. (deferred) Strategy Selection                → Sprint 3
-        4. Context Assembly        ← PromptBuilder
-        5. Prompt Construction     ← PromptBuilder
-        6. AI Generation           ← LLMProvider
-        7. Response Validation     ← ResponseValidator
+    Orchestrates the full 7-stage workflow (Sprint 3, after Phase 3.5):
+        1. Conversation Understanding   ← StateManager
+        2. State ID                     ← StateManager
+        3. Strategy Selection           ← StrategySelector
+        4. Context Assembly             ← PromptBuilder
+        5. Prompt Construction          ← PromptBuilder
+        6. AI Generation                ← LLMProvider
+        7. Response Validation          ← ResponseValidator
 
     The engine is constructed once and reused across all conversations.
-    Per-conversation state lives in ConversationService, not here.
+    Per-conversation state lives in ConversationService, not here — the
+    StateManager here is stateless and recomputes state from the
+    ``(message, history)`` pair on every call.
     """
 
     def __init__(
@@ -81,12 +103,16 @@ class HopeEngine:
         persona_manager: Optional[PersonaManager] = None,
         prompt_builder: Optional[PromptBuilder] = None,
         validator: Optional[ResponseValidator] = None,
+        state_manager: Optional[StateManager] = None,
+        strategy_selector: Optional[StrategySelector] = None,
     ) -> None:
         # Dependencies can be injected (tests) or default-constructed.
         self._persona = persona_manager or PersonaManager()
         self._prompt_builder = prompt_builder or PromptBuilder(self._persona)
         self._provider = provider or self._default_provider()
         self._validator = validator or ResponseValidator()
+        self._state_manager = state_manager or StateManager()
+        self._strategy_selector = strategy_selector or StrategySelector()
 
     # ------------------------------------------------------------------
     # Public API
@@ -110,8 +136,23 @@ class HopeEngine:
             provider or validator fails, a safe fallback is returned
             so the user is never left without a reply.
         """
-        # Step 4 + 5: Context assembly + prompt construction.
-        messages = self._prompt_builder.build(message, history)
+        # Step 1 + 2: Conversation understanding + state identification.
+        # Stateless: state is recomputed from (message, history) on every
+        # call — nothing is persisted across calls.
+        state = self._state_manager.assess(message, history)
+
+        # Step 3: Strategy selection. Given where the conversation is,
+        # decide how Hope should respond this turn.
+        strategy = self._strategy_selector.select(state, message)
+
+        # Step 4 + 5: Context assembly + prompt construction. The
+        # enriched system prompt now carries the conversation state and
+        # the strategy guidance alongside Hope's identity and principles.
+        messages = self._prompt_builder.build(
+            message, history,
+            state=state,
+            strategy=strategy,
+        )
 
         # Step 6: AI generation.
         try:
