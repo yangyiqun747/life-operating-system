@@ -1,0 +1,20 @@
+# Project Hope - Backend Dependencies
+# Sprint 0: Minimal dependencies for project foundation
+
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# Data validation
+pydantic==2.11.0
+pydantic-settings==2.7.1
+
+# Database (SQLite for development, PostgreSQL-ready via SQLAlchemy)
+sqlalchemy==2.0.36
+aiosqlite==0.20.0
+
+# Environment
+python-dotenv==1.0.1
+
+# HTTP client (for testing)
+httpx==0.28.1

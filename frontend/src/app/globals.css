@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/*
+ * Project Hope — Global Styles
+ *
+ * Design philosophy: Warm Growth Space
+ * - Quiet, natural, gentle
+ * - Less dashboard, more journal
+ * - A place users want to return to
+ */
+
+:root {
+  --background: #fafaf8;
+  --foreground: #2d2d2a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}

@@ -1,0 +1,51 @@
+# Project Hope — Git Ignore
+# Last updated: Sprint 0
+
+# Dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Environment files (contain secrets)
+.env
+.env.local
+backend/.env
+frontend/.env.local
+
+# Database files (local development)
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build output
+.next/
+dist/
+build/
+
+# Python virtual environment
+venv/
+.venv/
+env/
+
+# Logs
+*.log
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# Docker (future)
+# docker-compose.override.yml
