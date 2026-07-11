@@ -1,0 +1,8 @@
+# Project Hope — Test Dependencies
+# Install with: pip install -r requirements-dev.txt
+
+# Test framework
+pytest==8.3.4
+pytest-asyncio==0.25.2
+
+# (httpx is already in requirements.txt and used for API testing)

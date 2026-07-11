@@ -6,7 +6,13 @@ All settings have sensible defaults for local development.
 """
 
 import os
+from pathlib import Path
+
 from pydantic_settings import BaseSettings
+
+
+# Project root = parent of backend/ (this file is backend/config/settings.py)
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 class Settings(BaseSettings):
@@ -29,11 +35,17 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite+aiosqlite:///./hope_dev.db"
 
     # LLM Provider
-    # Which AI provider to use. Options: deepseek, openai, qwen
-    LLM_PROVIDER: str = "deepseek"
+    # Which AI provider to use. Options: mock, deepseek, openai, qwen
+    # Sprint 2 default is "mock" — no real LLM is called yet.
+    LLM_PROVIDER: str = "mock"
     LLM_MODEL: str = "deepseek-chat"
     LLM_API_KEY: str = ""
     LLM_BASE_URL: str = "https://api.deepseek.com/v1"
+
+    # Prompts
+    # Runtime persona/principles directory. Default: <project_root>/prompts
+    # Override via env var PROMPTS_DIR for tests or custom deployments.
+    PROMPTS_DIR: str = str(_PROJECT_ROOT / "prompts")
 
     # Limits
     MAX_CONVERSATION_HISTORY: int = 20
