@@ -35,12 +35,23 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite+aiosqlite:///./hope_dev.db"
 
     # LLM Provider
-    # Which AI provider to use. Options: mock, deepseek, openai, qwen
-    # Sprint 2 default is "mock" — no real LLM is called yet.
+    # Which AI provider to use. Options: mock, deepseek
+    # "mock" (default) uses keyword-based responses — no network, no API key.
+    # "deepseek" calls the real DeepSeek API (Sprint 3.1).
     LLM_PROVIDER: str = "mock"
     LLM_MODEL: str = "deepseek-chat"
     LLM_API_KEY: str = ""
     LLM_BASE_URL: str = "https://api.deepseek.com/v1"
+
+    # DeepSeek provider tuning (Sprint 3.1)
+    # Timeouts in seconds. connect is short (fail fast on network issues);
+    # read is longer because LLM generation can take 5–20s.
+    LLM_TIMEOUT_CONNECT: float = 5.0
+    LLM_TIMEOUT_READ: float = 30.0
+    # Max retry attempts on transient failures (network, 429, 5xx).
+    LLM_MAX_RETRIES: int = 2
+    # Default sampling temperature passed to the API.
+    LLM_TEMPERATURE: float = 0.7
 
     # Prompts
     # Runtime persona/principles directory. Default: <project_root>/prompts

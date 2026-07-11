@@ -147,18 +147,35 @@ class HopeEngine:
     def _default_provider(self) -> LLMProvider:
         """Pick the default provider based on settings.LLM_PROVIDER.
 
-        Sprint 2 only ships MockProvider. Unknown values fall back to
-        MockProvider (with a warning) so a misconfigured deployment
-        still works rather than crashing on startup.
+        - "" / "mock"     → MockProvider (default; no network, no API key)
+        - "deepseek"      → DeepSeekProvider (real LLM; Sprint 3.1)
+        - anything else   → MockProvider (with a warning)
+
+        DeepSeekProvider is imported lazily so the mock path never
+        loads httpx. A missing API key raises at construction (fail
+        fast on misconfiguration) rather than silently degrading.
         """
         name = (settings.LLM_PROVIDER or "").lower().strip()
         if name in ("", "mock"):
             return MockProvider()
 
-        # Sprint 3 will add: if name == "deepseek": return DeepSeekProvider(...)
+        if name == "deepseek":
+            # Lazy import: only load httpx + DeepSeekProvider when
+            # the user has actually opted into the deepseek provider.
+            from engine.provider.deepseek import DeepSeekProvider
+
+            return DeepSeekProvider(
+                api_key=settings.LLM_API_KEY,
+                base_url=settings.LLM_BASE_URL,
+                model=settings.LLM_MODEL,
+                temperature=settings.LLM_TEMPERATURE,
+                max_retries=settings.LLM_MAX_RETRIES,
+                connect_timeout=settings.LLM_TIMEOUT_CONNECT,
+                read_timeout=settings.LLM_TIMEOUT_READ,
+            )
+
         logger.warning(
-            "Unknown LLM_PROVIDER=%r; falling back to MockProvider. "
-            "DeepSeek/OpenAI/Qwen integration arrives in Sprint 3.",
+            "Unknown LLM_PROVIDER=%r; falling back to MockProvider.",
             name,
         )
         return MockProvider()
