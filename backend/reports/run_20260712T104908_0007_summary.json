@@ -1,0 +1,30 @@
+{
+  "run_id": "run_20260712T104908_0007",
+  "timestamp": "2026-07-12T10:49:08.438367+00:00",
+  "dataset_path": "D:\\Temp\\pytest-of-杨艺群\\pytest-39\\test_pipeline_empty_after_filt0\\test_dataset.json",
+  "benchmark_id": null,
+  "benchmark_version": null,
+  "totals": {
+    "cases_total": 0,
+    "cases_run": 0,
+    "cases_errored": 0,
+    "cases_passed": 0,
+    "cases_failed": 0,
+    "overall_pass_rate": 0.0
+  },
+  "diagnostic_summary": {},
+  "response_quality_summary": {
+    "combined_mean": 0.0,
+    "combined_stddev": 0.0
+  },
+  "by_category": [],
+  "by_difficulty": [],
+  "failure_breakdown": {
+    "quality_below_threshold": 0,
+    "metric_failures": {},
+    "diagnostic_misaligned": 0,
+    "api_error": 0
+  },
+  "errors": [],
+  "metadata": {}
+}

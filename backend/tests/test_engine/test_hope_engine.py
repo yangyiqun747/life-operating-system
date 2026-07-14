@@ -51,7 +51,14 @@ from engine.validator.response import ResponseValidator
 # ---------------------------------------------------------------------------
 
 
-def test_hope_engine_uses_mock_provider_by_default():
+def test_hope_engine_uses_mock_provider_when_configured(monkeypatch):
+    """When LLM_PROVIDER is set to 'mock' or empty (the default in settings.py),
+    HopeEngine should use MockProvider as the default provider.
+
+    Sprint 3.1 changed provider selection to be configuration-driven.
+    This test verifies the mock path works when configured.
+    """
+    monkeypatch.setattr("config.settings.settings.LLM_PROVIDER", "mock")
     engine = HopeEngine()
     assert isinstance(engine._provider, MockProvider)
 

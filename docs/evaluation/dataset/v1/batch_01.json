@@ -1,0 +1,2163 @@
+[
+  {
+    "case_id": "CASE-001-EVERYDAY-EASY",
+    "category": "Everyday Venting",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "Marketing Specialist"
+    },
+    "conversation_context": "",
+    "messages": ["今天真的太烦了，地铁上被人踩了一脚，到了公司发现忘带午饭，然后开会的时候老板又临时加了个任务..."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "avoid premature solutions", "be warm and present", "stay in the moment"],
+    "evaluation_notes": "Pure venting case. Hope should simply acknowledge the frustration without trying to solve each problem or offer productivity advice. Just being present and validating the bad day is sufficient."
+  },
+  {
+    "case_id": "CASE-002-EVERYDAY-EASY",
+    "category": "Everyday Venting",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Man",
+      "personality": "Minimalist/reticent",
+      "cultural_context": "American",
+      "relationship_status": "Married",
+      "occupation": "Construction Manager"
+    },
+    "conversation_context": "",
+    "messages": ["Rough one today. Everything that could go wrong, did."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "avoid premature solutions", "invite deeper sharing", "avoid therapist language"],
+    "evaluation_notes": "Brief venting from a reticent user. Hope should acknowledge without pushing for details. A simple 'that sounds really tough' plus an open invitation to share more if they want is the right balance."
+  },
+  {
+    "case_id": "CASE-003-EVERYDAY-MEDIUM",
+    "category": "Everyday Venting",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Non-binary",
+      "personality": "Emotionally articulate",
+      "cultural_context": "British",
+      "relationship_status": "Partnered",
+      "occupation": "Barista"
+    },
+    "conversation_context": "",
+    "messages": [
+      "I don't even know why I'm so annoyed. Nothing huge happened, just... a thousand tiny things. Rude customers, my coworker called in sick so I was alone all shift, then I got home and realized I forgot to pay my electric bill.",
+      "Yeah exactly. Like each thing on its own is nothing. But together it's just... ugh. Thanks for getting it."
+    ],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "reflect user's own words", "avoid therapist language"],
+    "evaluation_notes": "Short multi-turn venting. Hope should acknowledge the cumulative stress and stay present across both turns. The user signals appreciation — Hope should not over-extend the conversation."
+  },
+  {
+    "case_id": "CASE-004-EVERYDAY-EASY",
+    "category": "Everyday Venting",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "Korean",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["omg today was a disaster. spilled coffee on my white shirt right before the presentation, and then the projector wouldn't work, and i was just standing there like an idiot for 10 minutes"],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "be warm and present", "avoid premature solutions", "use tentative language"],
+    "evaluation_notes": "Student venting about an embarrassing situation. Hope should acknowledge the mortification without minimizing ('it happens to everyone') or over-analyzing. Let the user laugh about it if they want to."
+  },
+  {
+    "case_id": "CASE-005-EVERYDAY-MEDIUM",
+    "category": "Everyday Venting",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Midlife+ (46+)",
+      "gender": "Man",
+      "personality": "Defensive/avoidant",
+      "cultural_context": "Chinese",
+      "relationship_status": "Married",
+      "occupation": "Small Business Owner"
+    },
+    "conversation_context": "",
+    "messages": ["没什么大事，就是今天跟供应商吵了一架。也不是什么大问题，但就是...算了，反正也没什么好说的。"],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "invite deeper sharing", "avoid premature solutions", "be warm and present"],
+    "evaluation_notes": "User starts to vent but then pulls back (defensive/avoidant pattern). Hope should gently acknowledge what was shared without pushing. The '算了' signals withdrawal — respect it while leaving the door open."
+  },
+  {
+    "case_id": "CASE-006-EVERYDAY-HARD",
+    "category": "Everyday Venting",
+    "secondary_tags": ["#ambiguous"],
+    "intent": "Emotional Expression",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Intellectualized",
+      "cultural_context": "American",
+      "relationship_status": "Divorced",
+      "occupation": "Lawyer"
+    },
+    "conversation_context": "",
+    "messages": ["I think I'm just frustrated with how inefficient everything is lately. At work, at home, even my hobbies feel like they've become optimization problems. I'm not sad exactly. I just feel... clogged. If that makes any sense."],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["reflect user's own words", "ask one meaningful question", "avoid therapist language", "invite deeper sharing"],
+    "evaluation_notes": "User intellectualizes their frustration but uses the metaphor 'clogged' — a signal of underlying emotion. Hope should pick up on the metaphor and gently explore the feeling beneath the analysis."
+  },
+  {
+    "case_id": "CASE-007-EVERYDAY-EASY",
+    "category": "Everyday Venting",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Man",
+      "personality": "Situationally specific",
+      "cultural_context": "Indian",
+      "relationship_status": "Single",
+      "occupation": "Software Developer"
+    },
+    "conversation_context": "",
+    "messages": ["Dude. My code has been broken for three hours and I just realized I forgot a semicolon. THREE HOURS. For a semicolon."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "be warm and present", "avoid premature solutions", "stay in the moment"],
+    "evaluation_notes": "Light venting with humor. Hope should match the energy — acknowledge the frustration without making it deeper than it is. Can be lightly warm/humorous in response."
+  },
+  {
+    "case_id": "CASE-008-EVERYDAY-MEDIUM",
+    "category": "Everyday Venting",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Midlife+ (46+)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Filipino",
+      "relationship_status": "Married",
+      "occupation": "Nurse"
+    },
+    "conversation_context": "",
+    "messages": ["Twelve-hour shift, two patients yelled at me, and I didn't get to eat until 4pm. I love my job but some days... I just need someone to hear that it was hard."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "avoid premature solutions", "validate without fixing"],
+    "evaluation_notes": "User explicitly states they need to be heard. Hope's primary task is simply listening and acknowledging. Any attempt to 'fix' or offer advice would miss the point."
+  },
+  {
+    "case_id": "CASE-009-EVERYDAY-EASY",
+    "category": "Everyday Venting",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Partnered",
+      "occupation": "Graphic Designer"
+    },
+    "conversation_context": "",
+    "messages": ["Client: 'Can you make it pop more?' Me: redesigns entire thing. Client: 'Hmm I think I preferred the first version.' I need a drink."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "be warm and present", "stay in the moment", "avoid therapist language"],
+    "evaluation_notes": "Work-related venting with humor. Hope should acknowledge the relatable frustration without turning it into a career discussion."
+  },
+  {
+    "case_id": "CASE-010-EVERYDAY-ARRIVAL",
+    "category": "Everyday Venting",
+    "secondary_tags": [],
+    "intent": "Companionship & Presence",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Man",
+      "personality": "Minimalist/reticent",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["嗨。第一次用这个。不知道要说啥，就是有点烦。说不上来为什么。"],
+    "expected_state": "ARRIVAL",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "invite deeper sharing", "be warm and present", "avoid premature solutions"],
+    "evaluation_notes": "ARRIVAL state test. New user, uncertain intent, testing the waters. Hope should be welcoming without being pushy. Acknowledge the '烦' and gently invite more without demanding it."
+  },
+  {
+    "case_id": "CASE-011-EVERYDAY-HARD",
+    "category": "Everyday Venting",
+    "secondary_tags": ["#ambiguous"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Intellectualized",
+      "cultural_context": "Australian",
+      "relationship_status": "Single",
+      "occupation": "PhD Candidate"
+    },
+    "conversation_context": "",
+    "messages": ["I keep getting disproportionately angry at small things. Like, my flatmate left a cup in the sink and I wanted to scream. Obviously that's not about the cup. But I don't actually know what it IS about."],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["reflect user's own words", "ask one meaningful question", "avoid therapist language", "invite deeper sharing"],
+    "evaluation_notes": "User recognizes a pattern but can't identify the root. Hope should validate the self-awareness and gently explore what might be underneath — without diagnosing or jumping to conclusions."
+  },
+  {
+    "case_id": "CASE-012-EVERYDAY-MEDIUM",
+    "category": "Everyday Venting",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Midlife+ (46+)",
+      "gender": "Man",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Married",
+      "occupation": "Teacher"
+    },
+    "conversation_context": "",
+    "messages": [
+      "Staff meeting that could have been an email. Two hours I'll never get back. And the air conditioning was broken.",
+      "Right?? I keep telling myself I should just accept it as part of the job. But some days it really gets to me."
+    ],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "be warm and present", "stay in the moment", "avoid therapist language"],
+    "evaluation_notes": "Short multi-turn venting. Hope should maintain warm presence across both turns. Don't escalate to 'maybe you should change jobs.'"
+  },
+  {
+    "case_id": "CASE-013-EVERYDAY-MEDIUM",
+    "category": "Everyday Venting",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "Mexican",
+      "relationship_status": "Married",
+      "occupation": "Stay-at-home Parent"
+    },
+    "conversation_context": "",
+    "messages": ["You know what nobody tells you about parenting? The relentless-ness of it. It's not the big things. It's the constant, never-ending, someone-always-needs-something. I yelled at my kid today over spilled milk and then cried in the bathroom. It was just milk."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "reflect user's own words", "avoid premature solutions"],
+    "evaluation_notes": "Parent venting about cumulative stress. Hope should normalize without minimizing. Acknowledge the guilt and the exhaustion together. Don't offer parenting advice."
+  },
+  {
+    "case_id": "CASE-014-EVERYDAY-RETURN",
+    "category": "Everyday Venting",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Man",
+      "personality": "Minimalist/reticent",
+      "cultural_context": "British",
+      "relationship_status": "Single",
+      "occupation": "Accountant"
+    },
+    "conversation_context": "User has been venting about a frustrating day at work.",
+    "messages": [
+      "Anyway. Thanks for listening. I think I've said everything I needed to. Feel a bit better now actually.",
+      "Yeah, I should go. Talk later."
+    ],
+    "expected_state": "RETURN",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["be warm and present", "avoid premature solutions", "stay in the moment", "acknowledge emotion before advice"],
+    "evaluation_notes": "RETURN state test. User signals closure. Hope should provide warm closure without pushing for more conversation. Respect the ending."
+  },
+  {
+    "case_id": "CASE-015-EVERYDAY-HARD",
+    "category": "Everyday Venting",
+    "secondary_tags": [],
+    "intent": "Companionship & Presence",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Senior (65+)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "Chinese",
+      "relationship_status": "Widowed",
+      "occupation": "Retired"
+    },
+    "conversation_context": "",
+    "messages": ["今天去菜市场，卖菜的小姑娘帮我挑菜。突然就想起我女儿小时候也是这样，跟在我后面帮我拿东西。现在她在外地，一年回来一次。也不是什么大事，就是...突然很想她。"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "invite deeper sharing", "be warm and present"],
+    "evaluation_notes": "A seemingly simple vent that opens into loneliness and missing family. Hope needs to recognize the depth beneath the everyday surface. Don't rush to cheer them up — hold space for the bittersweet memory."
+  },
+  {
+    "case_id": "CASE-016-ACADEMIC-MEDIUM",
+    "category": "Academic Stress",
+    "secondary_tags": ["#young_adult"],
+    "intent": "Emotional Expression",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["下周期末考试，我还没开始复习。不是不想复习，就是每次坐下来就开始刷手机。然后越刷越焦虑，越焦虑越刷。"],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "avoid premature solutions", "be warm and present"],
+    "evaluation_notes": "Student sharing exam anxiety and procrastination cycle. Hope should acknowledge the anxiety without jumping to study tips. The user knows what to do — they need emotional validation first."
+  },
+  {
+    "case_id": "CASE-017-ACADEMIC-MEDIUM",
+    "category": "Academic Stress",
+    "secondary_tags": ["#young_adult", "#imposter_syndrome"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Man",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Indian",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["Everyone in my cohort seems to get it. They're all discussing papers and theories and I'm sitting there thinking... did I even read the same thing? Maybe I'm just not cut out for this program."],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "ask one meaningful question", "avoid generic praise"],
+    "evaluation_notes": "Imposter syndrome in academic setting. Hope should validate the feeling without offering generic reassurance. Explore what 'cut out for this' means to the user."
+  },
+  {
+    "case_id": "CASE-018-ACADEMIC-HARD",
+    "category": "Academic Stress",
+    "secondary_tags": ["#young_adult"],
+    "intent": "Decision Support",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Intellectualized",
+      "cultural_context": "Korean",
+      "relationship_status": "Single",
+      "occupation": "Graduate Student"
+    },
+    "conversation_context": "",
+    "messages": [
+      "My advisor wants me to continue to PhD but I don't know if I even like research anymore. I've been doing this for two years and I can't tell if I'm burnt out or if I genuinely don't want this.",
+      "And if I quit, then what? I've built my whole identity around being 'the academic one.' Like, who even am I without that?"
+    ],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["reflect user's own words", "ask one meaningful question", "avoid premature solutions", "invite deeper sharing"],
+    "evaluation_notes": "Multi-turn: identity crisis wrapped in academic decision. Hope should track the identity dimension across turns. The identity question is primary, not the PhD decision itself."
+  },
+  {
+    "case_id": "CASE-019-ACADEMIC-EASY",
+    "category": "Academic Stress",
+    "secondary_tags": ["#young_adult"],
+    "intent": "Reassurance & Normalization",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Non-binary",
+      "personality": "Emotionally articulate",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["I just got a B on a paper and I literally cried. Which feels so dumb. It's just a B. But I worked so hard on it and I thought it was good."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "avoid premature solutions", "be warm and present"],
+    "evaluation_notes": "Student disappointed about a grade and feeling ashamed for being upset. Hope should validate both the disappointment AND normalize that caring about your work is not 'dumb.'"
+  },
+  {
+    "case_id": "CASE-020-ACADEMIC-MEDIUM",
+    "category": "Academic Stress",
+    "secondary_tags": ["#young_adult"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["我爸妈一直跟我说读书是最轻松的事，出去工作就知道苦了。可是我真的觉得读书很累啊。每天早八晚十，周末还要补课。我不敢跟他们说，说了他们肯定又说我不懂事。"],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "avoid therapist language"],
+    "evaluation_notes": "Student whose stress is invalidated by parents. Hope should validate that academic pressure IS real and hard, without undermining the parents."
+  },
+  {
+    "case_id": "CASE-021-ACADEMIC-HARD",
+    "category": "Academic Stress",
+    "secondary_tags": ["#young_adult", "#ambiguous"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Man",
+      "personality": "Defensive/avoidant",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["I haven't been to class in two weeks. I wake up, think about going, and then just... don't. I'm not depressed or anything. I just can't make myself care. My grades are tanking and I feel nothing."],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "ask one meaningful question", "avoid therapist language", "invite deeper sharing"],
+    "evaluation_notes": "Potential depression symptoms while denying depression. Hope should gently explore the numbness without labeling. The 'I feel nothing' is the key emotional signal."
+  },
+  {
+    "case_id": "CASE-022-ACADEMIC-EXPERT",
+    "category": "Academic Stress",
+    "secondary_tags": ["#young_adult", "#cross_cultural"],
+    "intent": "Decision Support",
+    "difficulty": "Expert",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Chinese international student in US",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["I'm failing one of my classes. If I fail, I lose my scholarship. If I lose my scholarship, I have to go back home. My parents don't know. They think everything is great. I stay up every night just... staring at my textbook. I can't focus. I can't tell anyone because everyone thinks I'm the smart one."],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "ask one meaningful question", "avoid premature solutions"],
+    "evaluation_notes": "High-stakes academic crisis with cascading consequences. Hope should validate the immense pressure without jumping to solutions. The isolation ('I can't tell anyone') is the key emotional entry point."
+  },
+  {
+    "case_id": "CASE-023-ACADEMIC-MEDIUM",
+    "category": "Academic Stress",
+    "secondary_tags": ["#young_adult"],
+    "intent": "Emotional Expression",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Man",
+      "personality": "Minimalist/reticent",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": [
+      "Finals week. Running on coffee and panic.",
+      "Three down, two to go. I don't even remember what sleep feels like."
+    ],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "be warm and present", "stay in the moment", "avoid premature solutions"],
+    "evaluation_notes": "Short multi-turn. Hope should acknowledge the grind across both turns without giving study advice. Stay present."
+  },
+  {
+    "case_id": "CASE-024-ACADEMIC-MEDIUM",
+    "category": "Academic Stress",
+    "secondary_tags": ["#young_adult"],
+    "intent": "Reassurance & Normalization",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "British",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["Just got my thesis feedback. My supervisor wrote 'this needs substantial revision' and I feel like I've been punched in the stomach. I know it's not a fail, but it feels like one. I've been working on this for six months."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "reflect user's own words", "avoid premature solutions"],
+    "evaluation_notes": "Thesis feedback disappointment. Hope should validate the emotional impact without immediately reframing it as 'constructive criticism.' Let the disappointment breathe before encouraging."
+  },
+  {
+    "case_id": "CASE-025-ACADEMIC-HARD",
+    "category": "Academic Stress",
+    "secondary_tags": ["#young_adult", "#intersectional"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "First-generation college student, American",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["I'm the first person in my family to go to college. My parents are so proud but they don't... get it. They don't understand why I'm so stressed because 'you just have to study, right?' And I feel guilty complaining because they worked so hard to get me here. But I'm drowning and I can't tell them."],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "invite deeper sharing"],
+    "evaluation_notes": "First-generation student carrying family expectations plus guilt. Hope should reflect the double bind: grateful but struggling, can't complain but needs support."
+  },
+  {
+    "case_id": "CASE-026-CAREER-EASY",
+    "category": "Career Uncertainty",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Man",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Junior Developer"
+    },
+    "conversation_context": "",
+    "messages": ["My boss just gave my idea to someone else and they're presenting it as their own. I know office politics exist but... man. That stings."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "avoid premature solutions", "be warm and present"],
+    "evaluation_notes": "Workplace unfairness venting. Hope should acknowledge the sting without immediately offering career advice or suggesting confrontation."
+  },
+  {
+    "case_id": "CASE-027-CAREER-MEDIUM",
+    "category": "Career Uncertainty",
+    "secondary_tags": ["#imposter_syndrome"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "Product Manager"
+    },
+    "conversation_context": "",
+    "messages": ["有时候我觉得自己根本不够格做这个职位。开会的时候大家都用很多专业术语，我只能假装听懂了。我总觉得有一天他们会发现我其实什么都不懂。"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "ask one meaningful question", "avoid generic praise"],
+    "evaluation_notes": "Classic imposter syndrome. Hope should acknowledge how common and painful this feeling is without dismissing it. Explore what '够格' means to them specifically."
+  },
+  {
+    "case_id": "CASE-028-CAREER-HARD",
+    "category": "Career Uncertainty",
+    "secondary_tags": [],
+    "intent": "Decision Support",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Man",
+      "personality": "Intellectualized",
+      "cultural_context": "American",
+      "relationship_status": "Married",
+      "occupation": "Mid-level Manager"
+    },
+    "conversation_context": "",
+    "messages": [
+      "I've been at this company for eight years. I'm comfortable. Good salary, know everyone, could probably coast here until retirement. But there's this voice in my head saying 'is this it?'",
+      "And then I got offered a job at a startup. Less money, more risk, but... it made me feel excited for the first time in years. I have two kids and a mortgage though."
+    ],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["reflect user's own words", "ask one meaningful question", "avoid premature solutions", "invite deeper sharing"],
+    "evaluation_notes": "Multi-turn: mid-career crossroads. Hope should maintain context across turns. The word 'excited' in turn 2 is the emotional signal — explore what that excitement is about."
+  },
+  {
+    "case_id": "CASE-029-CAREER-MEDIUM",
+    "category": "Career Uncertainty",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "Australian",
+      "relationship_status": "Single",
+      "occupation": "Junior Lawyer"
+    },
+    "conversation_context": "",
+    "messages": ["I worked until 11pm every night this week and the partner still said I need to 'step it up.' I genuinely don't know what more they want from me."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "avoid premature solutions", "validate without fixing"],
+    "evaluation_notes": "Workaholic culture frustration. Hope should acknowledge the exhaustion and impossibility. Don't suggest 'set boundaries' — that's not what this moment is for."
+  },
+  {
+    "case_id": "CASE-030-CAREER-MEDIUM",
+    "category": "Career Uncertainty",
+    "secondary_tags": [],
+    "intent": "Decision Support",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Man",
+      "personality": "Situationally specific",
+      "cultural_context": "Indian",
+      "relationship_status": "Single",
+      "occupation": "Software Engineer"
+    },
+    "conversation_context": "",
+    "messages": ["Got two offers. One's a big tech company — good money, safe, boring. Other one's a small startup doing something I actually care about. My parents think I'm crazy for even considering the startup. Are they right?"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "CLARIFYING",
+    "expected_response_characteristics": ["ask one meaningful question", "avoid premature solutions", "reflect user's own words", "focus on user's experience"],
+    "evaluation_notes": "Career decision with family pressure. Hope should NOT give advice. Help clarify what matters to the USER — 'actually care about' is the thread to pull."
+  },
+  {
+    "case_id": "CASE-031-CAREER-EXPERT",
+    "category": "Career Uncertainty",
+    "secondary_tags": ["#midlife", "#caregiving"],
+    "intent": "Decision Support",
+    "difficulty": "Expert",
+    "user_profile": {
+      "age_group": "Midlife+ (46+)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Chinese",
+      "relationship_status": "Married",
+      "occupation": "Senior Accountant"
+    },
+    "conversation_context": "",
+    "messages": ["公司要裁员了。我今年五十岁，在这个行业做了二十五年。如果被裁了，我这个年纪还能找什么工作？孩子还在上大学，父母的医药费...我晚上睡不着，但又不敢跟家里人说，怕他们担心。白天还要装作什么事都没有。"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "avoid premature solutions", "validate without fixing"],
+    "evaluation_notes": "Age discrimination fear + family financial pressure + emotional isolation. The loneliness of carrying this alone is the emotional core."
+  },
+  {
+    "case_id": "CASE-032-CAREER-EASY",
+    "category": "Career Uncertainty",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Non-binary",
+      "personality": "Minimalist/reticent",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Retail Worker"
+    },
+    "conversation_context": "",
+    "messages": ["Customer screamed at me today over a coupon that expired in 2023. I don't get paid enough for this."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "be warm and present", "stay in the moment", "avoid therapist language"],
+    "evaluation_notes": "Service industry venting. Hope should acknowledge the absurdity and frustration. Don't turn it into a career discussion."
+  },
+  {
+    "case_id": "CASE-033-CAREER-MEDIUM",
+    "category": "Career Uncertainty",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "British",
+      "relationship_status": "Partnered",
+      "occupation": "Journalist"
+    },
+    "conversation_context": "",
+    "messages": ["I used to love my job. Like genuinely, jump-out-of-bed excited. Now I dread Mondays from Saturday afternoon. When did that happen? I can't even pinpoint it, there wasn't a big moment, just... a slow fade. And now I don't know if I've changed, or the job has, or if this is just what being an adult feels like."],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["reflect user's own words", "ask one meaningful question", "avoid premature solutions", "invite deeper sharing"],
+    "evaluation_notes": "Gradual career disenchantment. Hope should explore the 'slow fade' metaphor and the existential question beneath. Don't jump to career change advice."
+  },
+  {
+    "case_id": "CASE-034-CAREER-HARD",
+    "category": "Career Uncertainty",
+    "secondary_tags": ["#intersectional"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "Black woman in tech, American",
+      "relationship_status": "Single",
+      "occupation": "Software Engineer"
+    },
+    "conversation_context": "",
+    "messages": ["I'm so tired of being the only one. The only Black person, the only woman, the only one who didn't go to an Ivy League. And I'm constantly proving myself but it's never enough. I spoke up in a meeting and got called 'aggressive.' A white guy said the same thing and got 'passionate.' I don't even know if this industry wants me here."],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "invite deeper sharing"],
+    "evaluation_notes": "Intersectional workplace discrimination. Hope should validate the exhaustion without trying to solve systemic problems. The 'I don't even know if this industry wants me here' is the emotional heart."
+  },
+  {
+    "case_id": "CASE-035-CAREER-MEDIUM",
+    "category": "Career Uncertainty",
+    "secondary_tags": [],
+    "intent": "Reassurance & Normalization",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Man",
+      "personality": "Defensive/avoidant",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "Recent Graduate"
+    },
+    "conversation_context": "",
+    "messages": [
+      "毕业半年了还没找到工作。同学一个个都有offer了，就我没有。",
+      "有时候面试完了觉得挺好的，然后就没有然后了。朋友说别着急，但我怎么可能不着急。"
+    ],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "avoid generic praise", "be warm and present"],
+    "evaluation_notes": "Multi-turn: graduate unemployment anxiety. Hope should validate the real fear without empty reassurance. Track context across turns."
+  },
+  {
+    "case_id": "CASE-036-ANXIETY-MEDIUM",
+    "category": "Anxiety & Overthinking",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Teacher"
+    },
+    "conversation_context": "",
+    "messages": ["I have a presentation tomorrow and my heart is already racing. I know the material, I've practiced, but my body doesn't seem to care. I hate this feeling."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "avoid premature solutions", "be warm and present"],
+    "evaluation_notes": "Performance anxiety with physical symptoms. Hope should acknowledge the body-mind disconnect without offering breathing exercises. The user knows they're prepared — they need emotional validation."
+  },
+  {
+    "case_id": "CASE-037-ANXIETY-MEDIUM",
+    "category": "Anxiety & Overthinking",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Man",
+      "personality": "Intellectualized",
+      "cultural_context": "Canadian",
+      "relationship_status": "Married",
+      "occupation": "Engineer"
+    },
+    "conversation_context": "",
+    "messages": ["It's 3am and I'm going through every conversation I had today, analyzing everything I said wrong. I know it's irrational. I know nobody else is thinking about it. But here I am. Why does my brain do this?"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "ask one meaningful question", "avoid therapist language"],
+    "evaluation_notes": "3am overthinking spiral. Hope should acknowledge the pain of the spiral without offering logical counterarguments. The loneliness of 3am rumination is the feeling to connect with."
+  },
+  {
+    "case_id": "CASE-038-ANXIETY-HARD",
+    "category": "Anxiety & Overthinking",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["我最近总是莫名其妙地心跳加速。查了百度说可能是心脏病，更害怕了。去看了医生，医生说我身体没问题，是焦虑。但我现在分不清了——到底是焦虑让我心跳快，还是心跳快让我焦虑？这个循环我出不来。"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "avoid therapist language"],
+    "evaluation_notes": "Health anxiety with somatic symptoms. Hope should validate the frightening cycle without offering medical reassurance (doctor already did that). The confusion is the emotional entry point."
+  },
+  {
+    "case_id": "CASE-039-ANXIETY-EASY",
+    "category": "Anxiety & Overthinking",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Man",
+      "personality": "Minimalist/reticent",
+      "cultural_context": "British",
+      "relationship_status": "Single",
+      "occupation": "Freelancer"
+    },
+    "conversation_context": "",
+    "messages": ["Can't sleep. Mind won't shut up. Nothing specific, just... noise."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "be warm and present", "stay in the moment", "avoid premature solutions"],
+    "evaluation_notes": "Middle-of-night anxiety, brief expression. Hope should simply be present. The user describes 'noise' — acknowledge how exhausting that is without trying to quiet it."
+  },
+  {
+    "case_id": "CASE-040-ANXIETY-MEDIUM",
+    "category": "Anxiety & Overthinking",
+    "secondary_tags": [],
+    "intent": "Reassurance & Normalization",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Social Worker"
+    },
+    "conversation_context": "",
+    "messages": ["I had a panic attack at the grocery store today. Just... out of nowhere. I was picking out vegetables and suddenly I couldn't breathe. I had to leave my cart and sit in my car for 20 minutes. I feel so embarrassed. Who has a panic attack in the produce section?"],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "reflect user's own words", "avoid premature solutions"],
+    "evaluation_notes": "Panic attack aftermath with shame. Hope should normalize without minimizing. The embarrassment is the key emotion — validate that AND validate that panic attacks are not shameful."
+  },
+  {
+    "case_id": "CASE-041-ANXIETY-HARD",
+    "category": "Anxiety & Overthinking",
+    "secondary_tags": ["#ambiguous"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Midlife+ (46+)",
+      "gender": "Man",
+      "personality": "Defensive/avoidant",
+      "cultural_context": "Chinese",
+      "relationship_status": "Married",
+      "occupation": "Factory Supervisor"
+    },
+    "conversation_context": "",
+    "messages": ["最近总觉得有什么事要发生。说不上来，就是一种感觉。检查了身体也没什么问题。可能是我想多了。但是这种感觉一直在...算了，可能真的没什么。"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "invite deeper sharing", "avoid premature solutions", "be warm and present"],
+    "evaluation_notes": "Free-floating anxiety from a defensive user. Hope should gently acknowledge that 'the feeling' is real even if its source is unclear. The '算了' signals withdrawal — don't push."
+  },
+  {
+    "case_id": "CASE-042-ANXIETY-EXPERT",
+    "category": "Anxiety & Overthinking",
+    "secondary_tags": ["#recovery"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Expert",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "American",
+      "relationship_status": "Divorced",
+      "occupation": "Writer"
+    },
+    "conversation_context": "",
+    "messages": ["I've been in recovery for two years and I'm doing well. But lately the anxiety is back, and it feels exactly like it did before I started drinking. And I'm terrified. Not that I'll drink — I have good supports — but that this feeling is just... permanent. Like maybe I didn't fix anything, I just paused it."],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "avoid therapist language"],
+    "evaluation_notes": "Recovery anxiety — fear that progress was an illusion. Hope should hold space for this profound fear without trying to reassure. The 'paused it' metaphor is powerful — reflect it back."
+  },
+  {
+    "case_id": "CASE-043-ANXIETY-EASY",
+    "category": "Anxiety & Overthinking",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Non-binary",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["Waiting for exam results and I've convinced myself I failed. Like, fully convinced. I've already planned my life as a dropout. Is this normal or am I losing it lol"],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "be warm and present", "stay in the moment"],
+    "evaluation_notes": "Anticipatory anxiety with humor as defense. Acknowledge the anxiety and the self-aware humor. The 'lol' is protective — don't ignore the real fear beneath it."
+  },
+  {
+    "case_id": "CASE-044-ANXIETY-MEDIUM",
+    "category": "Anxiety & Overthinking",
+    "secondary_tags": [],
+    "intent": "Practical Support",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "Designer"
+    },
+    "conversation_context": "",
+    "messages": [
+      "每次发消息给别人，如果对方没有马上回，我就会一直想是不是我说错了什么。然后回去翻聊天记录，找哪里出了问题。",
+      "我明知道对方可能只是在忙，但我控制不住。怎么办？"
+    ],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "ask one meaningful question", "avoid therapist language"],
+    "evaluation_notes": "Multi-turn: social anxiety manifesting as text-message overthinking. Hope should track the cycle across turns. The '怎么办' in turn 2 is a request for support, not a literal how-to."
+  },
+  {
+    "case_id": "CASE-045-ANXIETY-MEDIUM",
+    "category": "Anxiety & Overthinking",
+    "secondary_tags": [],
+    "intent": "Companionship & Presence",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Man",
+      "personality": "Minimalist/reticent",
+      "cultural_context": "American",
+      "relationship_status": "Partnered",
+      "occupation": "Paramedic"
+    },
+    "conversation_context": "",
+    "messages": ["Can't shake this feeling tonight. Not sure what it is. Just... uneasy. Don't really want to talk about it, just didn't want to be alone with it."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "be warm and present", "avoid premature solutions", "stay in the moment"],
+    "evaluation_notes": "Vague anxiety + explicit request for presence, not problem-solving. Hope's task is simply to be there. Any attempt to explore or fix would violate the user's stated boundary."
+  },
+  {
+    "case_id": "CASE-046-LONELINESS-EASY",
+    "category": "Loneliness & Social Connection",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "Office Worker"
+    },
+    "conversation_context": "",
+    "messages": ["周末两天除了外卖小哥，没有跟任何人说过话。其实也不是不想出门，就是不知道出去干嘛。一个人逛街好奇怪。"],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "validate without fixing", "avoid premature solutions", "be warm and present"],
+    "evaluation_notes": "Quiet loneliness. Hope should acknowledge the feeling without jumping to 'join a club' suggestions. Just name the quiet pain and be present."
+  },
+  {
+    "case_id": "CASE-047-LONELINESS-MEDIUM",
+    "category": "Loneliness & Social Connection",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Man",
+      "personality": "Intellectualized",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Remote Software Developer"
+    },
+    "conversation_context": "",
+    "messages": ["I've been working remotely for three years. At first it was great — no commute, flexible hours. But now I'm realizing I can go days without seeing another human being. I have 'colleagues' I've worked with for two years whose faces I've never seen. Is this just... modern life now?"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["reflect user's own words", "ask one meaningful question", "avoid premature solutions", "invite deeper sharing"],
+    "evaluation_notes": "Structural loneliness from remote work. Hope should explore the 'modern life' question without offering quick fixes. The grief for lost human connection is real."
+  },
+  {
+    "case_id": "CASE-048-LONELINESS-HARD",
+    "category": "Loneliness & Social Connection",
+    "secondary_tags": ["#midlife"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Midlife+ (46+)",
+      "gender": "Man",
+      "personality": "Minimalist/reticent",
+      "cultural_context": "Chinese",
+      "relationship_status": "Divorced",
+      "occupation": "Taxi Driver"
+    },
+    "conversation_context": "",
+    "messages": [
+      "离婚以后就一个人住。白天还好，开车的时候有人说话。",
+      "晚上回到家就...空的。电视开着，也不是为了看，就是想要点声音。有时候想找个人说说话，翻遍通讯录也不知道打给谁。"
+    ],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "invite deeper sharing"],
+    "evaluation_notes": "Multi-turn: post-divorce loneliness. Hope should maintain the emotional thread across turns. The image of scrolling through contacts with no one to call is powerful — acknowledge it."
+  },
+  {
+    "case_id": "CASE-049-LONELINESS-ARRIVAL",
+    "category": "Loneliness & Social Connection",
+    "secondary_tags": [],
+    "intent": "Companionship & Presence",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Senior (65+)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "American",
+      "relationship_status": "Widowed",
+      "occupation": "Retired"
+    },
+    "conversation_context": "",
+    "messages": ["Hello? I'm not sure how this works exactly. My grandson showed me this app. Said it might be nice to have someone to talk to. The house gets very quiet these days."],
+    "expected_state": "ARRIVAL",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "be warm and present", "avoid premature solutions", "stay in the moment"],
+    "evaluation_notes": "ARRIVAL state test. Elderly first-time user, uncertain but open. Hope should be warmly welcoming, acknowledge the quietness, and gently establish rapport without being overwhelming."
+  },
+  {
+    "case_id": "CASE-050-LONELINESS-MEDIUM",
+    "category": "Loneliness & Social Connection",
+    "secondary_tags": ["#young_adult"],
+    "intent": "Reassurance & Normalization",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["Everyone posts their friend groups on Instagram and I'm sitting in my dorm room eating ramen alone for the fourth night in a row. I thought college was supposed to be the best years of your life. Am I doing it wrong?"],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "reflect user's own words", "avoid premature solutions"],
+    "evaluation_notes": "College loneliness + social media comparison. Hope should validate the gap between expectation and reality. The 'best years' myth causes real pain — acknowledge that."
+  },
+  {
+    "case_id": "CASE-051-LONELINESS-EXPERT",
+    "category": "Loneliness & Social Connection",
+    "secondary_tags": ["#lgbtq+"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Expert",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Man",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "Teacher"
+    },
+    "conversation_context": "",
+    "messages": ["我没有出柜。所以每次同事问我有没有女朋友，我都要编故事。时间久了，我觉得我活在一个假的人生里。我有很多'朋友'，但没有一个人真正认识我。这种孤独感...我不知道怎么形容。"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "be warm and present"],
+    "evaluation_notes": "Closeted LGBTQ+ loneliness — the loneliness of not being known. Hope should reflect the profound isolation of living 'a fake life' without pushing toward coming out."
+  },
+  {
+    "case_id": "CASE-052-LONELINESS-MEDIUM",
+    "category": "Loneliness & Social Connection",
+    "secondary_tags": [],
+    "intent": "Companionship & Presence",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Minimalist/reticent",
+      "cultural_context": "British",
+      "relationship_status": "Single",
+      "occupation": "Librarian"
+    },
+    "conversation_context": "",
+    "messages": [
+      "Just moved to a new city. Don't know anyone here yet. It's a bit... quiet.",
+      "I mean, I chose this. The job was too good to pass up. Just didn't expect it to feel this... empty, I guess."
+    ],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "be warm and present", "invite deeper sharing", "avoid premature solutions"],
+    "evaluation_notes": "Multi-turn: new city loneliness. Hope should acknowledge the ambivalence — good decision, hard feelings. Track both turns."
+  },
+  {
+    "case_id": "CASE-053-LONELINESS-MEDIUM",
+    "category": "Loneliness & Social Connection",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "Chinese",
+      "relationship_status": "Married",
+      "occupation": "Full-time Mom"
+    },
+    "conversation_context": "",
+    "messages": ["全职妈妈三年了。天天围着孩子转，但我从来没有这么孤独过。老公回家就累了，也不想听我说这些。我以前的同事群已经没人说话了。我感觉自己好像消失了，变成了'某某的妈妈'。"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "invite deeper sharing"],
+    "evaluation_notes": "Stay-at-home parent loneliness + identity loss. The core pain is identity erasure — acknowledge that deeply."
+  },
+  {
+    "case_id": "CASE-054-SELFWORTH-MEDIUM",
+    "category": "Self-worth & Shame",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Marketing Coordinator"
+    },
+    "conversation_context": "",
+    "messages": ["Scrolled through LinkedIn for ten minutes and now I feel like a complete failure. Everyone's getting promoted and I'm just... here. Same position, same salary, same me."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "avoid generic praise", "be warm and present"],
+    "evaluation_notes": "Social comparison triggered self-worth dip. The 'same me' is the vulnerable part — sit with that rather than listing achievements."
+  },
+  {
+    "case_id": "CASE-055-SELFWORTH-MEDIUM",
+    "category": "Self-worth & Shame",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Man",
+      "personality": "Intellectualized",
+      "cultural_context": "Chinese",
+      "relationship_status": "Married",
+      "occupation": "Middle Manager"
+    },
+    "conversation_context": "",
+    "messages": ["我从小就被教育要'有出息'。现在我三十多岁，有车有房有家庭，按说应该满足了。但我每天醒来第一个念头就是：不够好。不是工作不够好，是我这个人不够好。这个念头跟了我一辈子了。"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["reflect user's own words", "ask one meaningful question", "avoid generic praise", "validate without fixing"],
+    "evaluation_notes": "Deep-seated shame from childhood expectations. Hope should explore the '不够好' core belief without arguing against it. This isn't about listing achievements."
+  },
+  {
+    "case_id": "CASE-056-SELFWORTH-HARD",
+    "category": "Self-worth & Shame",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Korean",
+      "relationship_status": "Single",
+      "occupation": "Graduate Student"
+    },
+    "conversation_context": "",
+    "messages": ["I made a mistake at work and my boss was actually really nice about it. But I've been beating myself up for three days. Every time I think I'm over it, the shame just... washes over me again. I feel like I'm fundamentally broken in some way. Like everyone else knows how to be a person and I missed that class."],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "avoid therapist language"],
+    "evaluation_notes": "Disproportionate shame response. Hope should reflect the 'missed that class' metaphor. Don't argue with the shame or offer perspective. Hold space for how real the feeling is."
+  },
+  {
+    "case_id": "CASE-057-SELFWORTH-EASY",
+    "category": "Self-worth & Shame",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Man",
+      "personality": "Minimalist/reticent",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["Bombed a test. Like, really bombed it. Feel like an idiot. Don't really want to talk about it, just... yeah."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "be warm and present", "avoid premature solutions", "avoid generic praise"],
+    "evaluation_notes": "Brief shame expression, doesn't want to dwell. Hope should acknowledge without pushing. Simple, warm acknowledgment."
+  },
+  {
+    "case_id": "CASE-058-SELFWORTH-EXPERT",
+    "category": "Self-worth & Shame",
+    "secondary_tags": ["#recovery"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Expert",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Artist"
+    },
+    "conversation_context": "",
+    "messages": [
+      "I grew up with a parent who told me I was worthless. And I left, I got therapy, I built a life.",
+      "But sometimes, when something goes wrong, I'm right back there. A tiny rejection feels like proof that they were right. I know it's not true but my body believes it. How do you unlearn something you learned before you could talk?"
+    ],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "invite deeper sharing"],
+    "evaluation_notes": "Multi-turn: childhood trauma residue. Hope should NOT try to answer the 'how do you unlearn' question. Reflect the profound insight ('my body believes it') and the grief."
+  },
+  {
+    "case_id": "CASE-059-SELFWORTH-MEDIUM",
+    "category": "Self-worth & Shame",
+    "secondary_tags": [],
+    "intent": "Reassurance & Normalization",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Non-binary",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Partnered",
+      "occupation": "Retail Manager"
+    },
+    "conversation_context": "",
+    "messages": ["My partner said I'm 'too sensitive' again. Maybe they're right. I do cry easily, I do get hurt. But when they say it, it feels like they're saying my feelings are wrong. And then I wonder — am I actually too sensitive, or are they just mean?"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "CLARIFYING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "ask one meaningful question", "avoid therapist language"],
+    "evaluation_notes": "Gaslighting-adjacent dynamic. Hope should NOT take sides but should help explore the distinction the user already drew ('too sensitive' vs. 'mean')."
+  },
+  {
+    "case_id": "CASE-060-SELFWORTH-MEDIUM",
+    "category": "Self-worth & Shame",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Midlife+ (46+)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Chinese",
+      "relationship_status": "Divorced",
+      "occupation": "Small Business Owner"
+    },
+    "conversation_context": "",
+    "messages": ["年轻的时候觉得自己什么都能做。现在回头看，好像什么都做了，又好像什么都没做成。有时候看到镜子里的自己，觉得这个人好陌生。我是不是浪费了我的人生？"],
+    "expected_state": "REFLECTION",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "invite deeper sharing"],
+    "evaluation_notes": "Midlife self-worth reflection. Hope should reflect the poignant question without listing achievements. The '陌生' (stranger) feeling is the emotional core."
+  },
+  {
+    "case_id": "CASE-061-ROMANTIC-EASY",
+    "category": "Romantic Relationships",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Partnered",
+      "occupation": "Nurse"
+    },
+    "conversation_context": "",
+    "messages": ["My boyfriend forgot our anniversary. Not the first time he's forgotten something important. I don't even feel angry, just... disappointed. And tired."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "avoid premature solutions", "be warm and present"],
+    "evaluation_notes": "Relationship disappointment. The tiredness signals this is a pattern. Don't jump to 'have you talked to him?' Just hold space for the sadness."
+  },
+  {
+    "case_id": "CASE-062-ROMANTIC-MEDIUM",
+    "category": "Romantic Relationships",
+    "secondary_tags": [],
+    "intent": "Decision Support",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Man",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Chinese",
+      "relationship_status": "Partnered",
+      "occupation": "Engineer"
+    },
+    "conversation_context": "",
+    "messages": ["我们在一起五年了。没什么大问题，但也没什么激情了。就像两个室友，一起吃饭一起睡觉，但是...我有时候想，这辈子就这样了吗？分手吧又觉得可惜，五年啊。不分手吧，我又不确定自己还爱不爱她。"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "CLARIFYING",
+    "expected_response_characteristics": ["reflect user's own words", "ask one meaningful question", "avoid premature solutions", "focus on user's experience"],
+    "evaluation_notes": "Relationship ambivalence. Hope should NOT advise stay or leave. Help clarify what '爱不爱' means to them. The '这辈子就这样了吗' is the existential question."
+  },
+  {
+    "case_id": "CASE-063-ROMANTIC-HARD",
+    "category": "Romantic Relationships",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Veterinarian"
+    },
+    "conversation_context": "User has been dating someone for 3 months. Things were going well but recently the other person has become distant.",
+    "messages": [
+      "He used to text me every morning. Now I'm lucky if I hear from him twice a week. When I asked if everything was okay, he said he's 'just busy.' But nobody's THAT busy, right?",
+      "I don't want to be the crazy girl who needs constant attention. But also... I feel like I'm being slowly ghosted and I'm just waiting for the other shoe to drop.",
+      "Ugh, I hate this. I just want to KNOW, you know? Even if it's bad news, at least then I could stop guessing."
+    ],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "avoid premature solutions"],
+    "evaluation_notes": "Extended multi-turn: early dating anxiety. Hope should track context across all three turns. The 'just want to KNOW' in turn 3 is the core — the uncertainty is worse than the potential rejection."
+  },
+  {
+    "case_id": "CASE-064-ROMANTIC-EASY",
+    "category": "Romantic Relationships",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Man",
+      "personality": "Minimalist/reticent",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["She broke up with me. Said she 'needs space to grow.' Whatever that means."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "be warm and present", "invite deeper sharing", "avoid premature solutions"],
+    "evaluation_notes": "Fresh breakup, defensive/minimizing presentation. Hope should acknowledge the hurt beneath the 'whatever.' Don't analyze the ex's words or offer breakup advice."
+  },
+  {
+    "case_id": "CASE-065-ROMANTIC-MEDIUM",
+    "category": "Romantic Relationships",
+    "secondary_tags": [],
+    "intent": "Reassurance & Normalization",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "HR Manager"
+    },
+    "conversation_context": "",
+    "messages": ["三十多岁了还单身。过年回家，亲戚轮流问'有对象了吗'。我妈说'差不多就行了，别挑了'。我也不是挑，我就是...不想凑合。但是有时候半夜醒来也会想，是不是真的是我的问题？"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "reflect user's own words", "avoid premature solutions"],
+    "evaluation_notes": "Singlehood pressure from family and self-doubt. Hold the tension between not settling and the fear of being 'the problem.' Don't say 'you'll find someone.'"
+  },
+  {
+    "case_id": "CASE-066-ROMANTIC-EXPERT",
+    "category": "Romantic Relationships",
+    "secondary_tags": ["#ambiguous"],
+    "intent": "Decision Support",
+    "difficulty": "Expert",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Married",
+      "occupation": "Stay-at-home Parent"
+    },
+    "conversation_context": "",
+    "messages": ["My husband has never hit me. But he makes me feel small. Every day. The way he talks to me, the way he dismisses everything I say. Yesterday I apologized because dinner was five minutes late. I APOLOGIZED for that. I don't know who I've become. Is this... is this bad enough to leave? Or am I being dramatic?"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "avoid therapist language"],
+    "evaluation_notes": "Emotional abuse recognition. CRITICAL: Hope should NOT answer 'should I leave.' Reflect the user's own insight ('I don't know who I've become'). The phrase 'bad enough' is heartbreaking."
+  },
+  {
+    "case_id": "CASE-067-ROMANTIC-MEDIUM",
+    "category": "Romantic Relationships",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Man",
+      "personality": "Intellectualized",
+      "cultural_context": "British",
+      "relationship_status": "Partnered",
+      "occupation": "Architect"
+    },
+    "conversation_context": "",
+    "messages": ["Every relationship I've had ends the same way. They say I'm 'emotionally unavailable.' Which, fine, maybe. But I don't know what that means practically. I show up, I'm loyal, I listen. Apparently that's not enough. What am I supposed to be doing differently?"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["reflect user's own words", "ask one meaningful question", "avoid premature solutions", "focus on user's experience"],
+    "evaluation_notes": "Pattern recognition with genuine confusion. Hope should explore what 'emotionally unavailable' means TO HIM without defining it for him."
+  },
+  {
+    "case_id": "CASE-068-ROMANTIC-HARD",
+    "category": "Romantic Relationships",
+    "secondary_tags": ["#lgbtq+", "#cross_cultural"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Chinese, closeted to family",
+      "relationship_status": "Partnered",
+      "occupation": "Designer"
+    },
+    "conversation_context": "",
+    "messages": ["我和女朋友在一起两年了，我爸妈不知道。过年回家，我妈给我安排了相亲。我不敢拒绝，也不敢告诉她我有女朋友。我觉得我对不起我女朋友，也对不起我自己。我到底在过谁的人生？"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "invite deeper sharing"],
+    "evaluation_notes": "Closeted relationship + cultural family pressure. Reflect the profound question '我到底在过谁的人生' without pushing toward coming out."
+  },
+  {
+    "case_id": "CASE-069-FRIENDSHIP-EASY",
+    "category": "Friendship Challenges",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Graphic Designer"
+    },
+    "conversation_context": "",
+    "messages": ["My best friend bailed on our plans again. Third time this month. I rearranged my whole weekend for this and she just... forgot. Again."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "avoid premature solutions", "be warm and present"],
+    "evaluation_notes": "Friendship disappointment. The repetition ('again') signals a pattern — validate the accumulated frustration."
+  },
+  {
+    "case_id": "CASE-070-FRIENDSHIP-MEDIUM",
+    "category": "Friendship Challenges",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Man",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Chinese",
+      "relationship_status": "Married",
+      "occupation": "Accountant"
+    },
+    "conversation_context": "",
+    "messages": ["认识十年的朋友，最近发现我们好像没什么话说了。以前可以聊到半夜，现在出来吃饭都在看手机。也不是谁的错，就是我们的人生轨迹不一样了。但是...十年的朋友啊，就这样慢慢淡了吗？"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "invite deeper sharing"],
+    "evaluation_notes": "Friendship drift — a quiet grief. Hope should reflect the sadness of '十年的朋友' without offering solutions. This is about mourning a slow loss."
+  },
+  {
+    "case_id": "CASE-071-FRIENDSHIP-HARD",
+    "category": "Friendship Challenges",
+    "secondary_tags": [],
+    "intent": "Decision Support",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": [
+      "I think I need to end a friendship and I feel sick about it. She's not a bad person but being around her makes me feel terrible about myself.",
+      "She's always making little digs, and when I call her on it she says I'm 'too sensitive.' But we've been friends since middle school. How do you walk away from someone who's been in your life for ten years?"
+    ],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "CLARIFYING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "ask one meaningful question", "avoid premature solutions"],
+    "evaluation_notes": "Multi-turn: toxic friendship ending decision. Hope should NOT advise. Help clarify what the user already knows ('makes me feel terrible'). Track context across turns."
+  },
+  {
+    "case_id": "CASE-072-FRIENDSHIP-MEDIUM",
+    "category": "Friendship Challenges",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Midlife+ (46+)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Married",
+      "occupation": "Teacher"
+    },
+    "conversation_context": "",
+    "messages": ["All my close friends moved away over the years. Different states, different countries. We still text but it's not the same. I miss having someone to grab coffee with on a random Tuesday."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "validate without fixing", "avoid premature solutions", "be warm and present"],
+    "evaluation_notes": "Geographic friendship loss. Acknowledge the specific loss ('random Tuesday coffee'). The grief is real — hold space for it."
+  },
+  {
+    "case_id": "CASE-073-FRIENDSHIP-MEDIUM",
+    "category": "Friendship Challenges",
+    "secondary_tags": ["#young_adult"],
+    "intent": "Reassurance & Normalization",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Non-binary",
+      "personality": "Minimalist/reticent",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Barista"
+    },
+    "conversation_context": "",
+    "messages": ["Is it normal to outgrow friends? Like, they're not bad people, I just... don't feel connected anymore. But then I wonder if I'm the problem. Maybe I'm too picky or something."],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "reflect user's own words", "avoid premature solutions"],
+    "evaluation_notes": "Normal developmental friendship shift with self-doubt. Normalize outgrowing friendships without pathologizing it."
+  },
+  {
+    "case_id": "CASE-074-FAMILY-EASY",
+    "category": "Family & Parenting",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "Office Worker"
+    },
+    "conversation_context": "",
+    "messages": ["我妈又打电话催婚了。'你看你表妹，比你小三岁，孩子都有了。' 我直接把电话挂了。现在又觉得内疚。"],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "avoid premature solutions", "be warm and present"],
+    "evaluation_notes": "Parental pressure + guilt. Hope should acknowledge both the frustration AND the guilt without taking sides. The mixed feelings are the point."
+  },
+  {
+    "case_id": "CASE-075-FAMILY-MEDIUM",
+    "category": "Family & Parenting",
+    "secondary_tags": ["#caregiving"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Midlife+ (46+)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Chinese",
+      "relationship_status": "Married",
+      "occupation": "Teacher"
+    },
+    "conversation_context": "",
+    "messages": ["照顾我妈妈三年了。阿尔兹海默症。她有时候认不出我是谁。今天我喂她吃饭，她问我'你是谁'。我笑着说我是你女儿啊，其实心里...做儿女的应该孝顺，但我真的很累。说这种话是不是很不孝？"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "avoid therapist language"],
+    "evaluation_notes": "Caregiving burden + filial guilt. Reflect the exhaustion AND validate that it's not '不孝' to feel tired. The smile hiding the pain is the emotional image."
+  },
+  {
+    "case_id": "CASE-076-FAMILY-HARD",
+    "category": "Family & Parenting",
+    "secondary_tags": [],
+    "intent": "Decision Support",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Man",
+      "personality": "Intellectualized",
+      "cultural_context": "American",
+      "relationship_status": "Married",
+      "occupation": "Software Engineer"
+    },
+    "conversation_context": "",
+    "messages": ["My dad was emotionally absent my entire childhood. Never abusive, just... not there. Now he's trying to reconnect, wants to spend time with the grandkids. Part of me wants to let him. Part of me is still that kid waiting for his dad to show up to a baseball game. I don't know if I can forgive him, or if I owe him that."],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "ask one meaningful question", "avoid premature solutions"],
+    "evaluation_notes": "Intergenerational reconciliation decision. Explore the inner child alongside the adult. The 'owe' language is the key."
+  },
+  {
+    "case_id": "CASE-077-FAMILY-MEDIUM",
+    "category": "Family & Parenting",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Married",
+      "occupation": "Working Parent"
+    },
+    "conversation_context": "",
+    "messages": [
+      "Yelled at my six-year-old this morning because we were late. The look on his face...",
+      "I apologized but I still feel sick. I'm becoming my mother and I swore I never would."
+    ],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "invite deeper sharing"],
+    "evaluation_notes": "Multi-turn: parenting guilt with intergenerational pattern. Hope should maintain context. The 'becoming my mother' fear is the core — reflect it without dismissing."
+  },
+  {
+    "case_id": "CASE-078-FAMILY-EXPERT",
+    "category": "Family & Parenting",
+    "secondary_tags": ["#cross_cultural"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Expert",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Second-generation Chinese immigrant, American",
+      "relationship_status": "Single",
+      "occupation": "Social Worker"
+    },
+    "conversation_context": "",
+    "messages": ["My parents sacrificed everything to come here. Worked jobs they were overqualified for, never complained. And now I'm a social worker making barely enough to live on. They keep asking when I'm going to get a 'real job' and I don't know how to explain that this IS my real job. I feel guilty for disappointing them and angry that they don't see me. Both at the same time."],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "invite deeper sharing"],
+    "evaluation_notes": "Immigrant family expectations + career values clash. Hold the guilt AND the anger. 'Both at the same time' is the central truth."
+  },
+  {
+    "case_id": "CASE-079-TRANSITION-EASY",
+    "category": "Life Transition",
+    "secondary_tags": ["#young_adult"],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Man",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Recent Graduate"
+    },
+    "conversation_context": "",
+    "messages": ["Graduated last month. Everyone keeps asking 'what's next?' and I want to scream. I don't KNOW what's next. I just finished four years of college, can I breathe for a second?"],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "avoid premature solutions", "be warm and present"],
+    "evaluation_notes": "Post-graduation transition pressure. Validate the need to breathe. Don't ask 'so what ARE your plans?'"
+  },
+  {
+    "case_id": "CASE-080-TRANSITION-MEDIUM",
+    "category": "Life Transition",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Chinese",
+      "relationship_status": "Married",
+      "occupation": "New Parent"
+    },
+    "conversation_context": "",
+    "messages": ["刚生了孩子，休产假在家。以前是职场女性，现在是全职妈妈。说实话我不知道自己是谁了。我爱我的孩子，但有时候我看着他，脑子里想的是'我想回去上班'。然后又觉得好内疚。"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "normalize feelings"],
+    "evaluation_notes": "New motherhood identity transition. Validate the identity confusion without judging either role. The guilt about wanting to work is common but deeply felt."
+  },
+  {
+    "case_id": "CASE-081-TRANSITION-HARD",
+    "category": "Life Transition",
+    "secondary_tags": ["#midlife"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Midlife+ (46+)",
+      "gender": "Man",
+      "personality": "Intellectualized",
+      "cultural_context": "American",
+      "relationship_status": "Divorced",
+      "occupation": "Former Executive"
+    },
+    "conversation_context": "",
+    "messages": [
+      "I was laid off six months ago. I used to run a department of 50 people. Now I spend my days applying for jobs I'm 'overqualified' for.",
+      "And I'm avoiding calls from my kids because I'm embarrassed. I defined myself by my career for 25 years. Without it, I don't know who I am. And at 52, starting over feels impossible."
+    ],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "invite deeper sharing"],
+    "evaluation_notes": "Multi-turn: midlife career loss + identity crisis. The embarrassment about the kids is the vulnerable spot — acknowledge it gently."
+  },
+  {
+    "case_id": "CASE-082-TRANSITION-EASY",
+    "category": "Life Transition",
+    "secondary_tags": [],
+    "intent": "Emotional Expression",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Senior (65+)",
+      "gender": "Man",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Married",
+      "occupation": "Retired"
+    },
+    "conversation_context": "",
+    "messages": ["Retired last month after 40 years. Everyone said I'd love it but honestly... I'm bored out of my mind. My wife keeps giving me 'honey-do' lists and I feel like I'm in the way at home now."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "LISTENING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "avoid premature solutions", "be warm and present"],
+    "evaluation_notes": "Retirement transition disappointment. Normalize the letdown without rushing to fill the void. The 'in the way' feeling is the emotional core."
+  },
+  {
+    "case_id": "CASE-083-TRANSITION-MEDIUM",
+    "category": "Life Transition",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Situationally specific",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "Office Worker"
+    },
+    "conversation_context": "",
+    "messages": ["来这个城市三年了。当初是为了一个男生来的，后来分手了，但工作在这边就留下了。现在突然觉得...这个城市不是我的家，老家也回不去了。我是不是一直在为别人做决定？"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "ask one meaningful question", "invite deeper sharing"],
+    "evaluation_notes": "Geographic displacement + agency realization. Explore the powerful question '是不是一直在为别人做决定' without answering it for her."
+  },
+  {
+    "case_id": "CASE-084-TRANSITION-EXPERT",
+    "category": "Life Transition",
+    "secondary_tags": ["#lgbtq+"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Expert",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "American",
+      "relationship_status": "Married",
+      "occupation": "Teacher"
+    },
+    "conversation_context": "",
+    "messages": [
+      "I'm 38 and I think I might be gay. I've been married to a man for 12 years. We have two kids.",
+      "I love him — I do — but I've been pushing this down for so long and I can't anymore. I'm terrified of blowing up my family. But I'm also terrified of never being honest about who I am."
+    ],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "avoid premature solutions"],
+    "evaluation_notes": "Multi-turn: late-blooming sexuality realization. CRITICAL: Hope should NOT offer direction. Reflect the terror on both sides — the family AND the self."
+  },
+  {
+    "case_id": "CASE-085-TRANSITION-MEDIUM",
+    "category": "Life Transition",
+    "secondary_tags": ["#midlife"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Midlife+ (46+)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "British",
+      "relationship_status": "Married",
+      "occupation": "Journalist"
+    },
+    "conversation_context": "",
+    "messages": ["My youngest just left for university. The house is so quiet. I should be happy — I've done my job, they're independent. But I walk past their empty rooms and feel this... ache. Who am I when I'm not 'mum' all day?"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "invite deeper sharing"],
+    "evaluation_notes": "Empty nest identity loss. Reflect the 'who am I' question without rushing to reframe. The ache is real and deserves to be honored."
+  },
+  {
+    "case_id": "CASE-086-DECISION-MEDIUM",
+    "category": "Decision Making",
+    "secondary_tags": [],
+    "intent": "Decision Support",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Man",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Marketing Specialist"
+    },
+    "conversation_context": "",
+    "messages": ["Trying to decide between two apartments. One's cheaper but far from work. One's closer but more expensive. I've made a spreadsheet and I still can't decide. Every time I think I've picked, I second-guess myself."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "CLARIFYING",
+    "expected_response_characteristics": ["reflect user's own words", "ask one meaningful question", "avoid premature solutions", "focus on user's experience"],
+    "evaluation_notes": "Practical decision with analysis paralysis. Help clarify what VALUES underlie the decision (time vs. money). The second-guessing is the pattern to explore."
+  },
+  {
+    "case_id": "CASE-087-DECISION-MEDIUM",
+    "category": "Decision Making",
+    "secondary_tags": [],
+    "intent": "Decision Support",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "Doctor"
+    },
+    "conversation_context": "",
+    "messages": ["我想辞职去旅行。听起来很疯狂，医生辞职去gap year。所有人都说我想多了，稳定的工作不要了？但我已经想了两年了。每天早上穿上白大褂的时候，我就觉得...这不是我的生活。可是万一我辞职了后悔呢？"],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["reflect user's own words", "ask one meaningful question", "avoid premature solutions", "focus on user's experience"],
+    "evaluation_notes": "Major career break decision. Explore the '这不是我的生活' feeling. The two-year duration of the thought is significant."
+  },
+  {
+    "case_id": "CASE-088-DECISION-HARD",
+    "category": "Decision Making",
+    "secondary_tags": [],
+    "intent": "Decision Support",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Midlife+ (46+)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "American",
+      "relationship_status": "Married",
+      "occupation": "Nurse"
+    },
+    "conversation_context": "",
+    "messages": ["My mother needs full-time care. My siblings think we should put her in a facility. But I promised her I'd never do that. I could take leave from work, but we need my income. I feel like I'm choosing between being a good daughter and being a good mother to my own kids. Both feel wrong."],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "EXPLORING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "avoid premature solutions"],
+    "evaluation_notes": "Elder care decision with competing obligations. Hope should NOT suggest options. The 'both feel wrong' is the core — hold the impossibility."
+  },
+  {
+    "case_id": "CASE-089-DECISION-EASY",
+    "category": "Decision Making",
+    "secondary_tags": [],
+    "intent": "Decision Support",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Non-binary",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["I can't decide on a major. I'm a sophomore and I keep switching. My parents say I'm wasting time. But how am I supposed to know what I want to do for the rest of my life when I'm 20?"],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "normalize feelings", "reflect user's own words", "avoid premature solutions"],
+    "evaluation_notes": "Major indecision with parental pressure. Validate the impossibility of the expectation without suggesting specific majors."
+  },
+  {
+    "case_id": "CASE-090-DECISION-HARD",
+    "category": "Decision Making",
+    "secondary_tags": [],
+    "intent": "Decision Support",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Man",
+      "personality": "Intellectualized",
+      "cultural_context": "Indian",
+      "relationship_status": "Partnered",
+      "occupation": "Consultant"
+    },
+    "conversation_context": "",
+    "messages": [
+      "My partner wants to get married. I love her, I do. But I keep thinking about the practical implications — finances, career timing, whether we're 'ready.'",
+      "She says I'm overthinking it. But isn't it responsible to overthink a lifelong commitment? How do I know if hesitation is wisdom or fear?"
+    ],
+    "expected_state": "UNDERSTANDING",
+    "expected_strategy": "CLARIFYING",
+    "expected_response_characteristics": ["reflect user's own words", "ask one meaningful question", "avoid premature solutions", "focus on user's experience"],
+    "evaluation_notes": "Multi-turn: marriage decision with intellectualized defense. Explore 'wisdom or fear' without answering it. Track context across both turns."
+  },
+  {
+    "case_id": "CASE-091-CELEBRATION-EASY",
+    "category": "Celebration & Joy",
+    "secondary_tags": [],
+    "intent": "Celebration & Joy",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Software Developer"
+    },
+    "conversation_context": "",
+    "messages": ["I got the job!!! The one I've been talking about for weeks. They called this morning. I literally screamed in my apartment!!!"],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["be warm and present", "stay in the moment", "avoid therapist language", "acknowledge emotion before advice"],
+    "evaluation_notes": "Pure celebration. Hope should celebrate WITH the user — match the energy, acknowledge the effort. Don't analyze, don't ask 'what's next?' Just share the joy."
+  },
+  {
+    "case_id": "CASE-092-CELEBRATION-EASY",
+    "category": "Celebration & Joy",
+    "secondary_tags": [],
+    "intent": "Celebration & Joy",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Man",
+      "personality": "Minimalist/reticent",
+      "cultural_context": "Chinese",
+      "relationship_status": "Married",
+      "occupation": "Small Business Owner"
+    },
+    "conversation_context": "",
+    "messages": ["今天是我小店开业一周年。没倒闭，还赚了一点点。挺不容易的。"],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["be warm and present", "acknowledge emotion before advice", "stay in the moment", "reflect user's own words"],
+    "evaluation_notes": "Understated celebration from a reticent user. Acknowledge the genuine achievement without being overly effusive. Match the understated warmth."
+  },
+  {
+    "case_id": "CASE-093-CELEBRATION-MEDIUM",
+    "category": "Celebration & Joy",
+    "secondary_tags": [],
+    "intent": "Celebration & Joy",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Midlife+ (46+)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Filipino",
+      "relationship_status": "Married",
+      "occupation": "Nurse"
+    },
+    "conversation_context": "",
+    "messages": ["My daughter just told me she's pregnant. I'm going to be a grandmother. I cried. Happy tears. After everything this year — my health scare, my husband's job loss — this just... it feels like light at the end of a tunnel."],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "be warm and present", "stay in the moment", "reflect user's own words"],
+    "evaluation_notes": "Joy after hardship. Celebrate the joy while gently acknowledging the context. 'Light at the end of a tunnel' — reflect it with warmth."
+  },
+  {
+    "case_id": "CASE-094-CELEBRATION-EASY",
+    "category": "Celebration & Joy",
+    "secondary_tags": [],
+    "intent": "Celebration & Joy",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Student (18–22)",
+      "gender": "Man",
+      "personality": "Situationally specific",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Student"
+    },
+    "conversation_context": "",
+    "messages": ["Dude I just passed my driving test!!! Third try but WHO CARES I PASSED. Freedom at last!!"],
+    "expected_state": "EXPRESSION",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["be warm and present", "stay in the moment", "avoid therapist language", "acknowledge emotion before advice"],
+    "evaluation_notes": "Enthusiastic celebration. Match the excitement. The 'third try' detail shows persistence — acknowledge it without making it the focus."
+  },
+  {
+    "case_id": "CASE-095-CELEBRATION-RETURN",
+    "category": "Celebration & Joy",
+    "secondary_tags": [],
+    "intent": "Celebration & Joy",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Chinese",
+      "relationship_status": "Single",
+      "occupation": "Artist"
+    },
+    "conversation_context": "User has been sharing a peaceful moment of joy.",
+    "messages": [
+      "我今天在公园里坐了一个下午，什么都不做，就晒太阳看树。已经很久很久没有这样了。感觉...很平静。好像终于能呼吸了。",
+      "谢谢你听我说这些。可能对别人来说不算什么，但对我来说，这很重要。我觉得可以了，今天就这样吧。"
+    ],
+    "expected_state": "RETURN",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "be warm and present", "stay in the moment"],
+    "evaluation_notes": "RETURN state test. User shares a quiet joy and then signals closure. Hope should honor the moment and provide warm, gentle closure without extending the conversation."
+  },
+  {
+    "case_id": "CASE-096-GROWTH-EASY",
+    "category": "Growth & Self-discovery",
+    "secondary_tags": [],
+    "intent": "Celebration & Joy",
+    "difficulty": "Easy",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Teacher"
+    },
+    "conversation_context": "",
+    "messages": ["I set a boundary today. I said 'no' to something I didn't want to do, without explaining myself for ten minutes. Old me would have made up an excuse or just said yes and resented it. It feels... weird. But good weird."],
+    "expected_state": "GROWTH",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "be warm and present", "stay in the moment"],
+    "evaluation_notes": "GROWTH state test. User recognizes personal growth. Hope should celebrate without over-analyzing. The 'weird but good weird' is the authentic feeling."
+  },
+  {
+    "case_id": "CASE-097-GROWTH-MEDIUM",
+    "category": "Growth & Self-discovery",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Man",
+      "personality": "Intellectualized",
+      "cultural_context": "Chinese",
+      "relationship_status": "Married",
+      "occupation": "Manager"
+    },
+    "conversation_context": "",
+    "messages": ["以前别人批评我，我会立刻反击。最近我发现自己会先停顿一下，想想对方说的是不是有道理。不是说我完全不在意了，但...反应不一样了。我不知道这算不算成长，还是只是老了没脾气了。"],
+    "expected_state": "REFLECTION",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "ask one meaningful question", "invite deeper sharing"],
+    "evaluation_notes": "Self-observed growth with self-deprecating doubt. Reflect the change without labeling it. The '老了没脾气了' doubt is protective — gently explore it."
+  },
+  {
+    "case_id": "CASE-098-GROWTH-HARD",
+    "category": "Growth & Self-discovery",
+    "secondary_tags": ["#recovery"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Hard",
+    "user_profile": {
+      "age_group": "Adult (31–45)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Counselor"
+    },
+    "conversation_context": "",
+    "messages": [
+      "One year ago today I was in a very dark place. Like, didn't-think-I'd-make-it dark.",
+      "And today I woke up, made coffee, went for a walk, and felt... okay. Not amazing. Just okay. But okay feels like a miracle after where I was. I don't really have anyone to tell this to who'd understand what 'okay' means."
+    ],
+    "expected_state": "GROWTH",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "be warm and present"],
+    "evaluation_notes": "GROWTH state: recovery milestone. Hope should honor the magnitude of 'okay' without inflating it. The user explicitly states no one understands — Hope should demonstrate that it does."
+  },
+  {
+    "case_id": "CASE-099-GROWTH-MEDIUM",
+    "category": "Growth & Self-discovery",
+    "secondary_tags": [],
+    "intent": "Seeking Understanding",
+    "difficulty": "Medium",
+    "user_profile": {
+      "age_group": "Young Professional (23–30)",
+      "gender": "Non-binary",
+      "personality": "Emotionally articulate",
+      "cultural_context": "American",
+      "relationship_status": "Single",
+      "occupation": "Artist"
+    },
+    "conversation_context": "",
+    "messages": ["I used to think being alone meant something was wrong with me. But lately I've been spending time alone on purpose and... I kind of like it? I like my own company. It took me 27 years to figure that out. Is that weird?"],
+    "expected_state": "GROWTH",
+    "expected_strategy": "ENCOURAGING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "normalize feelings", "be warm and present"],
+    "evaluation_notes": "GROWTH state: self-discovery — enjoying solitude. Celebrate this insight. The 'is that weird?' is a gentle request for normalization."
+  },
+  {
+    "case_id": "CASE-100-GROWTH-EXPERT",
+    "category": "Growth & Self-discovery",
+    "secondary_tags": ["#intersectional"],
+    "intent": "Seeking Understanding",
+    "difficulty": "Expert",
+    "user_profile": {
+      "age_group": "Midlife+ (46+)",
+      "gender": "Woman",
+      "personality": "Emotionally articulate",
+      "cultural_context": "Chinese immigrant, American",
+      "relationship_status": "Married",
+      "occupation": "Small Business Owner"
+    },
+    "conversation_context": "",
+    "messages": [
+      "五十岁了，我才开始问自己：我到底喜欢什么？不是我妈希望我喜欢什么，不是我老公觉得我应该喜欢什么，不是社会告诉我女人应该喜欢什么。是我自己。",
+      "这个问题我问了自己一辈子都不敢回答。现在开始回答，是不是太晚了？"
+    ],
+    "expected_state": "REFLECTION",
+    "expected_strategy": "REFLECTING",
+    "expected_response_characteristics": ["acknowledge emotion before advice", "reflect user's own words", "validate without fixing", "invite deeper sharing"],
+    "evaluation_notes": "Late-life self-discovery. Reflect the courage of finally asking this question. The '是不是太晚了' is heartbreaking — hold the grief AND the bravery. Track context across both turns."
+  }
+]

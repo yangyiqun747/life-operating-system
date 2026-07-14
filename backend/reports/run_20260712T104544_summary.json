@@ -1,0 +1,32 @@
+{
+  "run_id": "run_20260712T104544",
+  "timestamp": "2026-07-12T10:45:44.070937+00:00",
+  "dataset_path": "D:\\Temp\\pytest-of-杨艺群\\pytest-34\\test_pipeline_idempotent0\\test_dataset.json",
+  "benchmark_id": null,
+  "benchmark_version": null,
+  "totals": {
+    "cases_total": 1,
+    "cases_run": 1,
+    "cases_errored": 1,
+    "cases_passed": 0,
+    "cases_failed": 0,
+    "overall_pass_rate": 0.0
+  },
+  "diagnostic_summary": {},
+  "response_quality_summary": {
+    "combined_mean": 0.0,
+    "combined_stddev": 0.0
+  },
+  "by_category": [],
+  "by_difficulty": [],
+  "failure_breakdown": {
+    "quality_below_threshold": 0,
+    "metric_failures": {},
+    "diagnostic_misaligned": 0,
+    "api_error": 1
+  },
+  "errors": [
+    "Server error '502 Bad Gateway' for url 'http://localhost:8000/api/conversation/session'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  ],
+  "metadata": {}
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "case_id": "CASE-001-TEST-EASY",
+    "status": "error",
+    "turns": 0,
+    "latency_ms": 2880,
+    "generated_response": "",
+    "generated_state": "",
+    "generated_strategy": "",
+    "diagnostic": {},
+    "response_quality": {},
+    "quality_score": null,
+    "diagnostic_ok": null,
+    "passed": null
+  }
+]
