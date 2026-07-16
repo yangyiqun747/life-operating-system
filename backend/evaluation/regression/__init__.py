@@ -42,6 +42,7 @@ from evaluation.regression.models import (
     RegressionSummary,
     VersionDiff,
 )
+from evaluation.regression.pipeline import RegressionPipeline, RegressionPipelineError
 
 __all__ = [
     # Config
@@ -66,4 +67,7 @@ __all__ = [
     "RegressionFinding",
     "RegressionSummary",
     "RegressionReport",
+    # Pipeline
+    "RegressionPipeline",
+    "RegressionPipelineError",
 ]
