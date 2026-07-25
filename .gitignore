@@ -1,51 +1,184 @@
-# Project Hope — Git Ignore
-# Last updated: Sprint 0
+# =====================================================
+# Project Hope
+# .gitignore
+# Last Updated: Sprint 5.2
+# =====================================================
 
-# Dependencies
-node_modules/
+# =====================================================
+# Python
+# =====================================================
+
 __pycache__/
 *.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
 *.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Virtual Environment
+venv/
+.venv/
+env/
+ENV/
+
+# Pytest
 .pytest_cache/
 
-# Environment files (contain secrets)
-.env
-.env.local
-backend/.env
-frontend/.env.local
+# Coverage
+.coverage
+.coverage.*
+coverage/
+htmlcov/
 
-# Database files (local development)
-*.db
-*.sqlite
-*.sqlite3
+# MyPy / Ruff / Pyright
+.mypy_cache/
+.ruff_cache/
+.pyright/
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
+# =====================================================
+# Node / Frontend
+# =====================================================
 
-# OS
-.DS_Store
-Thumbs.db
-
-# Build output
+node_modules/
 .next/
 dist/
 build/
 
-# Python virtual environment
-venv/
-.venv/
-env/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
+# =====================================================
+# Environment
+# =====================================================
+
+.env
+.env.*
+!.env.example
+
+backend/.env
+frontend/.env.local
+
+# =====================================================
+# Database
+# =====================================================
+
+*.db
+*.sqlite
+*.sqlite3
+
+# SQLite journal
+*.db-journal
+*.sqlite-journal
+
+# =====================================================
+# IDE
+# =====================================================
+
+.vscode/
+.idea/
+
+*.swp
+*.swo
+
+# =====================================================
+# OS
+# =====================================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =====================================================
 # Logs
+# =====================================================
+
 *.log
+logs/
+backend/logs/
 
-# Coverage
-coverage/
-htmlcov/
-.coverage
+# =====================================================
+# Runtime Generated Reports
+# =====================================================
 
-# Docker (future)
-# docker-compose.override.yml
+backend/reports/
+reports/
+
+# CQE validation output
+backend/evaluation/reports/
+
+# =====================================================
+# Temporary Test Files
+# =====================================================
+
+test_output*.txt
+
+*.tmp
+*.temp
+
+# =====================================================
+# Python Cache
+# =====================================================
+
+__pycache__/
+*.pyc
+
+backend/db/migrations/__pycache__/
+
+# =====================================================
+# Build Artifacts
+# =====================================================
+
+*.out
+
+# =====================================================
+# Docker
+# =====================================================
+
+docker-compose.override.yml
+
+# =====================================================
+# Editor
+# =====================================================
+
+*.orig
+
+# =====================================================
+# Secrets
+# =====================================================
+
+*.pem
+*.key
+
+# =====================================================
+# macOS
+# =====================================================
+
+.AppleDouble
+.LSOverride
+
+# =====================================================
+# Windows
+# =====================================================
+
+ehthumbs.db
+
+# =====================================================
+# Keep these tracked
+# =====================================================
+
+# IMPORTANT:
+# Do NOT ignore:
+#
+# backend/db/migrations/
+# backend/evaluation/
+# backend/tests/
+# docs/
+# prompts/
+# frontend/src/
+#
+# These are project source code.
