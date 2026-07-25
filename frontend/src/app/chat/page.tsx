@@ -18,7 +18,7 @@ import { ChatContainer } from "@/components/chat/ChatContainer";
  * Inner component that uses useSearchParams.
  * Must be wrapped in Suspense for Next.js.
  */
-function ChatContent() {
+export function ChatContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const sessionId = searchParams.get("session_id");

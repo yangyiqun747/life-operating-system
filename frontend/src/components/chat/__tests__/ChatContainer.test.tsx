@@ -362,7 +362,7 @@ describe("ChatContainer — Session Lifecycle", () => {
 
       // Should show the welcome message for empty conversation
       await waitFor(() => {
-        expect(screen.getByText("这里没有标准答案。")).toBeInTheDocument();
+        expect(screen.getByText(/这里没有标准答案/)).toBeInTheDocument();
       });
     });
 

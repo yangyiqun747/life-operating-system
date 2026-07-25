@@ -16,7 +16,7 @@ import {
   ApiError,
   CandidateItem,
 } from "@/lib/api";
-import CandidateCard from "./CandidateCard";
+import { CandidateCard } from "./CandidateCard";
 
 interface CandidateListProps {
   userId: string;

@@ -272,20 +272,33 @@ Life Operating System/
 
 ## Current Sprint
 
+**Sprint 6.0 — Product Readiness** 🚧
+
+### Completed Sprints
+
 **Sprint 0 — Foundation** ✅
+- Project structure, backend, frontend, connectivity
 
-- [x] Project structure
-- [x] Backend with health check
-- [x] Frontend with welcome page
-- [x] Frontend ↔ Backend connectivity
+**Sprint 1–4 — Core Features** ✅
+- AI conversation, reflection engine, memory system, growth mirror
 
-Next: **Sprint 1 — Brand Experience & Conversation**
+**Sprint 5.x — Memory Pipeline** ✅
+- Memory storage, retrieval engine, Hope Engine integration, user controls, CQE validation
+
+**Sprint 5.3 — Repository Cleanup** ✅
+- Documentation reorganization, broken link fixes
+
+### Sprint 6.0 Focus
+- Product readiness audit
+- Bug fixes
+- Demo preparation
+- User testing preparation
 
 ---
 
 # Status
 
-🚧 Building V1 Prototype — Sprint 0 Complete
+🚧 Sprint 6.0 — Product Readiness Phase
 
 ---
 

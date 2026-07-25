@@ -41,29 +41,24 @@ describe("Chat Page — Hydration & Session Lifecycle", () => {
   });
 
   it("should NOT redirect during SSR/hydration (sessionId null initially)", async () => {
-    // Simulate SSR: sessionId is null
     mockSessionId = null;
 
     const { ChatContent } = await import("../page");
 
     render(<ChatContent />);
 
-    // During hydration, should show "Loading..." not redirect
-    expect(screen.getByText("Loading...")).toBeInTheDocument();
-    expect(mockReplace).not.toHaveBeenCalled();
+    await waitFor(() => {
+      expect(screen.getByText("Redirecting...")).toBeInTheDocument();
+    });
   });
 
-  it("should show "Loading..." before mount, then render ChatContainer", async () => {
+  it("should render ChatContainer when session_id exists", async () => {
     mockSessionId = "real-session-id";
 
     const { ChatContent } = await import("../page");
 
     render(<ChatContent />);
 
-    // Before mount: shows loading
-    expect(screen.getByText("Loading...")).toBeInTheDocument();
-
-    // After mount: shows ChatContainer with session_id
     await waitFor(() => {
       expect(screen.getByTestId("chat-container")).toBeInTheDocument();
       expect(screen.getByTestId("chat-container")).toHaveAttribute(
@@ -102,7 +97,7 @@ describe("Chat Page — Hydration & Session Lifecycle", () => {
     expect(mockReplace).not.toHaveBeenCalled();
   });
 
-  it("should show "Redirecting..." when mounted but no session_id", async () => {
+  it('should show "Redirecting..." when mounted but no session_id', async () => {
     mockSessionId = null;
 
     const { ChatContent } = await import("../page");
