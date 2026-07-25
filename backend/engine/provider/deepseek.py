@@ -143,6 +143,7 @@ class DeepSeekProvider(LLMProvider):
             "max_tokens": max_tokens,
             "temperature": temperature,
             "stream": False,
+            "thinking": {"type": "disabled"},
         }
         if stop:
             payload["stop"] = stop

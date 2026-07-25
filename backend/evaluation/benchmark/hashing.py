@@ -47,6 +47,8 @@ def _case_to_hashable_dict(case: BenchmarkCase) -> Dict[str, Any]:
         "conversation_context": case.conversation_context,
         "secondary_tags": case.secondary_tags,
         "evaluation_notes": case.evaluation_notes,
+        "memory_expectations": case.memory_expectations,
+        "session_scenario": case.session_scenario,
     }
 
 

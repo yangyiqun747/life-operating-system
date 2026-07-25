@@ -62,6 +62,49 @@ class Settings(BaseSettings):
     MAX_CONVERSATION_HISTORY: int = 20
     MAX_RESPONSE_TOKENS: int = 1024
 
+    # ── Memory System (Sprint 5) ──────────────────────────────────
+
+    # Memory system toggle (§7.5)
+    # When False: all extraction stops, all injection stops.
+    # Existing data is preserved — no deletion on disable.
+    MEMORY_ENABLED: bool = True
+
+    # Memory Injection Budget (§5.4)
+    # Hard token caps for each memory tier injected into the prompt.
+    MEMORY_INJECTION_BUDGET_L1: int = 200   # Current session context
+    MEMORY_INJECTION_BUDGET_L2: int = 300   # Recent cross-session
+    MEMORY_INJECTION_BUDGET_L3: int = 400   # Long-term core
+    MEMORY_INJECTION_BUDGET_TOTAL: int = 900
+
+    # L2 Temporary Memory auto-expiry (days)
+    MEMORY_L2_EXPIRY_DAYS: int = 30
+
+    # Quantity caps (§5.7 Strategy 5)
+    MEMORY_L3_MAX_COUNT: int = 100
+    MEMORY_L2_MAX_COUNT: int = 150
+
+    # Selective extraction frequency (§5.7 Strategy 3)
+    # How often L2 / L3 extraction runs (every N sessions).
+    MEMORY_EXTRACTION_L2_FREQUENCY: int = 1
+    MEMORY_EXTRACTION_L3_FREQUENCY: int = 5
+
+    # Session Summary: max tokens + retention
+    SESSION_SUMMARY_MAX_TOKENS: int = 500
+    SESSION_SUMMARY_RETENTION_COUNT: int = 5
+    SESSION_SUMMARY_MAX_AGE_DAYS: int = 7
+
+    # ── Evaluation API (M2) ───────────────────────────────────────
+
+    # Enable evaluation API endpoints
+    ENABLE_EVAL_API: bool = False
+
+    # API key for evaluation API authentication
+    EVAL_API_KEY: str = ""
+
+    # Close session polling parameters
+    EVAL_CLOSE_SESSION_POLL_INTERVAL_MS: int = 1000
+    EVAL_CLOSE_SESSION_MAX_POLLS: int = 15
+
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"

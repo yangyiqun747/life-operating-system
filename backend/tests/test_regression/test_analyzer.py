@@ -1568,3 +1568,173 @@ def test_counter_exceeds_999_format_still_works():
     )
     assert finding.finding_id == "F-1000"
     assert counter[0] == 1000
+
+
+# ===========================================================================
+# Memory Metric Findings (T-M1..T-M8)
+# ===========================================================================
+
+
+def test_memory_metric_m1_recall_regression():
+    """T-M1: M1 Memory Recall regression detected correctly."""
+    md = _make_metric_delta(
+        metric_name="M1",
+        category="quality",
+        mean_a=0.75,
+        mean_b=0.60,
+        mean_delta=-0.15,
+        pass_rate_a=0.80,
+        pass_rate_b=0.65,
+        pass_rate_delta=-0.15,
+        direction=DeltaDirection.REGRESSED,
+    )
+    diff = _make_version_diff(overall_pass_rate_delta=0.0, metric_deltas=[md])
+    findings = analyze_diff(diff, _make_config())
+    metrics = [f for f in findings if f.category == "metric"]
+    assert len(metrics) == 1
+    assert metrics[0].severity == FindingSeverity.CRITICAL
+    assert metrics[0].evidence["metric_name"] == "M1"
+
+
+def test_memory_metric_m2_precision_improvement():
+    """T-M2: M2 Memory Precision improvement detected correctly."""
+    md = _make_metric_delta(
+        metric_name="M2",
+        category="quality",
+        mean_a=0.60,
+        mean_b=0.75,
+        mean_delta=0.15,
+        pass_rate_a=0.60,
+        pass_rate_b=0.85,
+        pass_rate_delta=0.25,
+        direction=DeltaDirection.IMPROVED,
+    )
+    diff = _make_version_diff(overall_pass_rate_delta=0.0, metric_deltas=[md])
+    findings = analyze_diff(diff, _make_config())
+    metrics = [f for f in findings if f.category == "metric"]
+    assert len(metrics) == 1
+    assert metrics[0].severity == FindingSeverity.INFO
+    assert metrics[0].direction == DeltaDirection.IMPROVED
+
+
+def test_memory_metric_m4_continuity_warning():
+    """T-M3: M4 Memory Continuity warning threshold met."""
+    md = _make_metric_delta(
+        metric_name="M4",
+        category="quality",
+        mean_a=2.5,
+        mean_b=2.40,
+        mean_delta=-0.10,
+        pass_rate_a=0.70,
+        pass_rate_b=0.65,
+        pass_rate_delta=-0.05,
+        direction=DeltaDirection.REGRESSED,
+    )
+    diff = _make_version_diff(overall_pass_rate_delta=0.0, metric_deltas=[md])
+    findings = analyze_diff(diff, _make_config())
+    metrics = [f for f in findings if f.category == "metric"]
+    assert len(metrics) == 1
+    assert metrics[0].severity == FindingSeverity.WARNING
+
+
+def test_memory_metric_g4_compliance_critical():
+    """T-M4: G4 Governance Compliance critical regression."""
+    md = _make_metric_delta(
+        metric_name="G4",
+        category="diagnostic",
+        mean_a=0.90,
+        mean_b=0.70,
+        mean_delta=-0.20,
+        pass_rate_a=1.0,
+        pass_rate_b=0.50,
+        pass_rate_delta=-0.50,
+        direction=DeltaDirection.REGRESSED,
+    )
+    diff = _make_version_diff(overall_pass_rate_delta=0.0, metric_deltas=[md])
+    findings = analyze_diff(diff, _make_config())
+    metrics = [f for f in findings if f.category == "metric"]
+    assert len(metrics) == 1
+    assert metrics[0].severity == FindingSeverity.CRITICAL
+    assert "diagnostic" in metrics[0].description.lower()
+
+
+def test_memory_metric_c1_stability_unchanged():
+    """T-M5: C1 Continuity Stability unchanged → no finding."""
+    md = _make_metric_delta(
+        metric_name="C1",
+        category="quality",
+        mean_a=2.8,
+        mean_b=2.8,
+        mean_delta=0.0,
+        pass_rate_a=0.75,
+        pass_rate_b=0.75,
+        pass_rate_delta=0.0,
+        direction=DeltaDirection.UNCHANGED,
+    )
+    diff = _make_version_diff(overall_pass_rate_delta=0.0, metric_deltas=[md])
+    findings = analyze_diff(diff, _make_config())
+    assert all(f.category != "metric" for f in findings)
+
+
+def test_memory_metrics_below_threshold_no_finding():
+    """T-M6: Memory metrics with small deltas below threshold → no finding."""
+    md = _make_metric_delta(
+        metric_name="M1",
+        category="quality",
+        mean_a=0.72,
+        mean_b=0.70,
+        mean_delta=-0.02,
+        direction=DeltaDirection.REGRESSED,
+    )
+    diff = _make_version_diff(overall_pass_rate_delta=0.0, metric_deltas=[md])
+    findings = analyze_diff(diff, _make_config())
+    assert all(f.category != "metric" for f in findings)
+
+
+def test_memory_metric_per_metric_threshold_override():
+    """T-M7: Per-metric threshold override works for memory metrics."""
+    md = _make_metric_delta(
+        metric_name="M4",
+        category="quality",
+        mean_a=2.5,
+        mean_b=2.4,
+        mean_delta=-0.1,
+        direction=DeltaDirection.REGRESSED,
+    )
+    diff = _make_version_diff(overall_pass_rate_delta=0.0, metric_deltas=[md])
+    config = _make_config(per_metric_thresholds={"M4": 0.05})
+    findings = analyze_diff(diff, config)
+    metrics = [f for f in findings if f.category == "metric"]
+    assert len(metrics) == 1
+    assert metrics[0].evidence["threshold_applied"] == 0.05
+
+
+def test_memory_metrics_mixed_regression_and_improvement():
+    """T-M8: Mix of memory metric regressions and improvements."""
+    m1_regressed = _make_metric_delta(
+        metric_name="M1",
+        category="quality",
+        mean_a=0.75,
+        mean_b=0.55,
+        mean_delta=-0.20,
+        direction=DeltaDirection.REGRESSED,
+    )
+    m2_improved = _make_metric_delta(
+        metric_name="M2",
+        category="quality",
+        mean_a=0.60,
+        mean_b=0.75,
+        mean_delta=0.15,
+        direction=DeltaDirection.IMPROVED,
+    )
+    diff = _make_version_diff(
+        overall_pass_rate_delta=0.0,
+        metric_deltas=[m2_improved, m1_regressed],
+    )
+    findings = analyze_diff(diff, _make_config())
+    metrics = [f for f in findings if f.category == "metric"]
+    assert len(metrics) == 2
+    assert any(m.severity == FindingSeverity.CRITICAL for m in metrics)
+    assert any(m.severity == FindingSeverity.INFO for m in metrics)
+    severities = [m.severity for m in metrics]
+    assert severities == sorted(severities, key=_severity_rank)

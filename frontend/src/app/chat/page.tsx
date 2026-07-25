@@ -3,8 +3,11 @@
 /**
  * Chat Page — The conversation experience.
  *
- * Receives the session_id from the landing page via query params.
- * Renders the ChatContainer which manages the full chat experience.
+ * Session Lifecycle:
+ * 1. If session_id exists in URL → load history, never create new session.
+ * 2. If session_id is missing (after hydration) → redirect to landing page.
+ * 3. Hydration-safe: waits for client mount before checking session_id,
+ *    so useSearchParams() returning null during SSR does not trigger redirect.
  */
 
 import { useSearchParams, useRouter } from "next/navigation";
@@ -19,20 +22,35 @@ function ChatContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const sessionId = searchParams.get("session_id");
-  const [ready, setReady] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
+  // Mark as mounted on client side — distinguishes SSR from real render
   useEffect(() => {
-    if (!sessionId) {
-      router.replace("/");
-      return;
-    }
-    setReady(true);
-  }, [sessionId, router]);
+    setMounted(true);
+  }, []);
 
-  if (!ready) {
+  // Only redirect to landing if we're mounted (past hydration) and still no session_id
+  useEffect(() => {
+    if (mounted && !sessionId) {
+      router.replace("/");
+    }
+  }, [mounted, sessionId, router]);
+
+  // During SSR or before hydration completes, show loading
+  // This prevents the redirect from firing on a false null
+  if (!mounted) {
     return (
-      <div className="flex-1 flex items-center justify-center">
+      <div className="flex-1 flex items-center justify-center min-h-screen bg-[#fafaf8]">
         <p className="text-stone-400 text-sm">Loading...</p>
+      </div>
+    );
+  }
+
+  // After mount, if no session_id, show loading while redirect happens
+  if (!sessionId) {
+    return (
+      <div className="flex-1 flex items-center justify-center min-h-screen bg-[#fafaf8]">
+        <p className="text-stone-400 text-sm">Redirecting...</p>
       </div>
     );
   }
@@ -55,7 +73,7 @@ function ChatContent() {
 
       {/* Conversation area */}
       <div className="flex-1 overflow-hidden">
-        <ChatContainer sessionId={sessionId!} />
+        <ChatContainer sessionId={sessionId} />
       </div>
     </div>
   );

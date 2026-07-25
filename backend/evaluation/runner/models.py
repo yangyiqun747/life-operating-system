@@ -78,6 +78,7 @@ class EvaluationCase:
         secondary_tags: Optional additional tags, e.g. ["#imposter_syndrome"].
         evaluation_notes: Human-readable evaluation guidance.
         metadata: Extension point for future dataset versions.
+        memory_expectations: Memory-specific expectations (optional).
     """
 
     case_id: str
@@ -98,6 +99,9 @@ class EvaluationCase:
     secondary_tags: List[str] = field(default_factory=list)
     evaluation_notes: str = ""
     metadata: Dict[str, Any] = field(default_factory=dict)
+
+    # Memory evaluation expectations (optional, for memory-aware cases)
+    memory_expectations: Optional[Dict[str, Any]] = None
 
     def __post_init__(self) -> None:
         """Validate required fields and enum values on construction."""
@@ -211,6 +215,8 @@ class EvaluationResult:
         diagnostic_scores: Diagnostic metric results (state/strategy accuracy).
         quality_scores: Quality metric results (warmth, reflection, etc.).
         passed: Whether this case passed all thresholds (set after scoring).
+        memory_context: Memory context from the API response (when memory is enabled).
+        session_metadata: Session-level metadata (user_id, session_mode, etc.).
     """
 
     case_id: str
@@ -222,6 +228,8 @@ class EvaluationResult:
     quality_scores: Dict[str, MetricScore] = field(default_factory=dict)
     passed: Optional[bool] = None
     metadata: Dict[str, Any] = field(default_factory=dict)
+    memory_context: Optional[Dict[str, Any]] = None
+    session_metadata: Optional[Dict[str, Any]] = None
 
     def __post_init__(self) -> None:
         if not self.case_id or not isinstance(self.case_id, str):
@@ -339,6 +347,43 @@ class FailureBreakdown:
 
 
 # ---------------------------------------------------------------------------
+# MemorySummary (Sprint 5.1)
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class MemorySummary:
+    """Memory evaluation summary for a pipeline run.
+
+    Contains memory-related metadata when memory_enabled is True.
+    Omitted or empty when memory_enabled is False (backward compatibility).
+
+    Attributes:
+        enabled: Whether memory evaluation was enabled for this run.
+        user_id: The memory user ID used for seeding (eval-user-*).
+        session_mode: Session mode (isolated/persistent/sequential).
+        l1_context_count: Number of L1 context strings injected.
+        l2_injected_count: Number of L2 temporary memories injected.
+        l3_injected_count: Number of L3 core memories injected.
+        seed_path: Path to the seed profile used.
+        profile_name: Name of the seed profile (minimal/balanced/saturated).
+    """
+
+    enabled: bool = False
+    user_id: Optional[str] = None
+    session_mode: Optional[str] = None
+    l1_context_count: int = 0
+    l2_injected_count: int = 0
+    l3_injected_count: int = 0
+    seed_path: Optional[str] = None
+    profile_name: Optional[str] = None
+
+    memory_metrics_total: int = 0
+    memory_metrics_passed: int = 0
+    memory_metrics_names: list[str] = field(default_factory=list)
+
+
+# ---------------------------------------------------------------------------
 # RunReport
 # ---------------------------------------------------------------------------
 
@@ -402,6 +447,10 @@ class RunReport:
     by_category: List[CategoryBreakdown] = field(default_factory=list)
     by_difficulty: List[DifficultyBreakdown] = field(default_factory=list)
     failure_breakdown: FailureBreakdown = field(default_factory=FailureBreakdown)
+
+    # Memory evaluation summary (Sprint 5.1)
+    # Omitted or empty when memory_enabled=False (backward compatibility)
+    memory_summary: Optional[MemorySummary] = None
 
     # Extension
     metadata: Dict[str, Any] = field(default_factory=dict)

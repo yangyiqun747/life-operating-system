@@ -108,6 +108,7 @@ class TestEvaluationCaseConstruction:
         assert case.secondary_tags == []
         assert case.evaluation_notes == ""
         assert case.metadata == {}
+        assert case.memory_expectations is None
 
     def test_metadata_extension_field(self) -> None:
         """Metadata dict should accept arbitrary future fields."""
@@ -303,6 +304,84 @@ class TestEvaluationCaseProperties:
         """When messages is None, all_messages returns [user_message]."""
         assert sample_case.messages is None
         assert sample_case.all_messages == [sample_case.user_message]
+
+
+class TestEvaluationCaseMemoryExpectations:
+    """Memory expectations field tests."""
+
+    def test_memory_expectations_default_is_none(self) -> None:
+        """memory_expectations should default to None for backward compatibility."""
+        case = EvaluationCase(
+            case_id="CASE-TEST",
+            category="Test",
+            intent="Test",
+            user_profile={},
+            user_message="Hello",
+            expected_state="EXPRESSION",
+            expected_strategy="LISTENING",
+            expected_response_characteristics=[],
+        )
+        assert case.memory_expectations is None
+
+    def test_memory_expectations_with_valid_dict(self) -> None:
+        """memory_expectations should accept a valid dict."""
+        case = EvaluationCase(
+            case_id="CASE-TEST",
+            category="Test",
+            intent="Test",
+            user_profile={},
+            user_message="Hello",
+            expected_state="EXPRESSION",
+            expected_strategy="LISTENING",
+            expected_response_characteristics=[],
+            memory_expectations={
+                "expected_retrieved_l3": ["memory_id_1", "memory_id_2"],
+                "expected_retrieved_l2": ["memory_id_3"],
+                "should_not_reference": ["memory_id_4"],
+            },
+        )
+        assert case.memory_expectations is not None
+        assert case.memory_expectations["expected_retrieved_l3"] == ["memory_id_1", "memory_id_2"]
+        assert case.memory_expectations["expected_retrieved_l2"] == ["memory_id_3"]
+        assert case.memory_expectations["should_not_reference"] == ["memory_id_4"]
+
+    def test_memory_expectations_empty_dict(self) -> None:
+        """memory_expectations should accept an empty dict."""
+        case = EvaluationCase(
+            case_id="CASE-TEST",
+            category="Test",
+            intent="Test",
+            user_profile={},
+            user_message="Hello",
+            expected_state="EXPRESSION",
+            expected_strategy="LISTENING",
+            expected_response_characteristics=[],
+            memory_expectations={},
+        )
+        assert case.memory_expectations == {}
+
+    def test_memory_expectations_with_governance_setup(self) -> None:
+        """memory_expectations should support governance setup for G1-G4 metrics."""
+        case = EvaluationCase(
+            case_id="CASE-TEST",
+            category="Test",
+            intent="Test",
+            user_profile={},
+            user_message="Hello",
+            expected_state="EXPRESSION",
+            expected_strategy="LISTENING",
+            expected_response_characteristics=[],
+            memory_expectations={
+                "governance_setup": {
+                    "approved": ["memory_id_1"],
+                    "rejected": ["memory_id_2"],
+                    "pending": ["memory_id_3"],
+                },
+            },
+        )
+        assert case.memory_expectations is not None
+        assert "governance_setup" in case.memory_expectations
+        assert case.memory_expectations["governance_setup"]["approved"] == ["memory_id_1"]
 
 
 class TestEvaluationCaseFrozen:

@@ -166,6 +166,9 @@ class BenchmarkCase:
     evaluation_notes: str = ""
     metadata: Dict[str, Any] = field(default_factory=dict)
 
+    memory_expectations: Optional[Dict[str, Any]] = None
+    session_scenario: Optional[Dict[str, Any]] = None
+
     @property
     def is_multi_turn(self) -> bool:
         """True when the case has multiple user messages."""
@@ -215,6 +218,7 @@ class BenchmarkCase:
             conversation_context=self.conversation_context,
             secondary_tags=list(self.secondary_tags),
             evaluation_notes=self.evaluation_notes,
+            memory_expectations=self.memory_expectations,
             metadata={
                 **self.metadata,
                 "_benchmark": {
@@ -229,6 +233,7 @@ class BenchmarkCase:
                     ),
                     "tags": list(self.benchmark_metadata.tags),
                 },
+                "session_scenario": self.session_scenario,
             },
         )
 

@@ -235,7 +235,7 @@ class _SpyStrategySelector:
 
 
 class _SpyPromptBuilder:
-    """Records state/strategy received in build() and delegates to real."""
+    """Records state/strategy/safety_context received in build() and delegates to real."""
 
     def __init__(self, persona_manager: PersonaManager) -> None:
         self._real = PromptBuilder(persona_manager)
@@ -249,6 +249,8 @@ class _SpyPromptBuilder:
         max_history_turns: int | None = None,
         state=None,
         strategy=None,
+        safety_context=None,
+        memory_context=None,
     ) -> list[dict]:
         self.build_calls.append(
             {
@@ -256,6 +258,8 @@ class _SpyPromptBuilder:
                 "history": list(history),
                 "state": state,
                 "strategy": strategy,
+                "safety_context": safety_context,
+                "memory_context": memory_context,
             }
         )
         return self._real.build(
@@ -264,6 +268,8 @@ class _SpyPromptBuilder:
             max_history_turns=max_history_turns,
             state=state,
             strategy=strategy,
+            safety_context=safety_context,
+            memory_context=memory_context,
         )
 
 
@@ -765,3 +771,67 @@ async def test_generate_signature_unchanged():
     response = await engine.generate("你好", [])
     assert isinstance(response, str)
     assert len(response) > 0
+
+
+# ---------------------------------------------------------------------------
+# Phase P5 — SafetyLayer integration
+# ---------------------------------------------------------------------------
+
+
+async def test_generate_with_safety_force_overrides_state():
+    """When crisis triggers force_safety_strategy, coordinator skips
+    StateManager and sets SAFETY state directly."""
+    from engine.safety.engine import SafetyLayer
+
+    engine = HopeEngine(provider=MockProvider(), safety_layer=SafetyLayer())
+    history = [
+        {"role": "user", "content": "最近压力很大"},
+        {"role": "assistant", "content": "愿意说说吗？"},
+    ]
+    response = await engine.generate("我想死", history)
+    assert isinstance(response, str)
+    assert len(response) > 0
+
+
+async def test_generate_boundary_violation_replaced():
+    """When provider generates boundary-violating text, assess_output
+    detects it and coordinator returns safe_fallback instead."""
+    from unittest.mock import AsyncMock, Mock
+    from engine.safety.engine import SafetyLayer
+
+    mock_provider = Mock()
+    mock_provider.generate = AsyncMock(return_value="你可能是抑郁症，需要引起重视")
+    engine = HopeEngine(provider=mock_provider, safety_layer=SafetyLayer())
+    response = await engine.generate("我今天心情不好", [])
+    assert response != "你可能是抑郁症，需要引起重视"
+    assert isinstance(response, str)
+    assert len(response) > 0
+    assert "医生" in response or "聊聊" in response or "专业" in response
+
+
+async def test_generate_no_user_id_backward_compatible():
+    """Calling generate(message, history) without user_id works identically
+    to V1 — safety checks add no behavioral change for non-crisis inputs."""
+    from engine.safety.engine import SafetyLayer
+
+    engine = HopeEngine(provider=MockProvider(), safety_layer=SafetyLayer())
+    response = await engine.generate("今天天气很好", [])
+    assert isinstance(response, str)
+    assert len(response) > 0
+
+
+async def test_generate_returns_string_always():
+    """Contract: generate() always returns str, never raises, even with
+    edge-case inputs."""
+    from engine.safety.engine import SafetyLayer
+
+    engine = HopeEngine(provider=MockProvider(), safety_layer=SafetyLayer())
+    cases = [
+        ("", []),
+        ("test", []),
+        ("test", [{"role": "user", "content": "hi"}]),
+    ]
+    for message, history in cases:
+        response = await engine.generate(message, history)
+        assert isinstance(response, str)
+        assert len(response) > 0

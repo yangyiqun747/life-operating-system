@@ -429,3 +429,49 @@ def test_works_with_real_state_and_strategy_objects(fake_persona_manager):
     assert strategy.name in system_content  # "EXPLORING"
     assert strategy.guidance in system_content
     assert messages[-1] == {"role": "user", "content": message}
+
+
+# ---------------------------------------------------------------------------
+# Phase P5 — Safety context injection
+# ---------------------------------------------------------------------------
+
+
+def test_build_appends_safety_context_when_forced(fake_persona_manager):
+    """When safety_context is provided with force_safety_strategy=True,
+    the safety guidance section is appended to the system prompt."""
+    from engine.safety.models import CrisisLevel, SafetyDecision
+
+    builder = PromptBuilder(fake_persona_manager)
+    state = _make_state()
+    strategy = _make_strategy()
+    safety_decision = SafetyDecision(
+        crisis_level=CrisisLevel.IMMINENT,
+        tone_alerts=[],
+        boundary_violations=[],
+        force_safety_strategy=True,
+        input_safe=True,
+        output_safe=True,
+        safe_fallback=None,
+    )
+
+    messages = builder.build(
+        "test message", [], state=state, strategy=strategy, safety_context=safety_decision
+    )
+
+    system_content = messages[0]["content"]
+    assert "Safety Context" in system_content
+    assert "emotional safety" in system_content
+    assert system_content.index("Safety Context") > system_content.index("Conversation Context")
+
+
+def test_build_without_safety_context_unchanged(fake_persona_manager):
+    """When safety_context is None, the system prompt is identical to V1."""
+    builder = PromptBuilder(fake_persona_manager)
+    state = _make_state()
+    strategy = _make_strategy()
+
+    messages_with_none = builder.build("test", [], state=state, strategy=strategy, safety_context=None)
+    messages_no_param = builder.build("test", [], state=state, strategy=strategy)
+
+    assert messages_with_none[0]["content"] == messages_no_param[0]["content"]
+    assert "Safety Context" not in messages_with_none[0]["content"]

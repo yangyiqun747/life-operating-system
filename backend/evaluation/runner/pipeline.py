@@ -55,6 +55,11 @@ logger = logging.getLogger(__name__)
 # Pipeline configuration
 # ---------------------------------------------------------------------------
 
+_VALID_MEMORY_MODES = frozenset({"seeded", "accumulated"})
+_VALID_MEMORY_PROFILES = frozenset({"minimal", "balanced", "saturated"})
+_VALID_SESSION_MODES = frozenset({"isolated", "persistent", "sequential"})
+_VALID_MEMORY_BACKENDS = frozenset({"api", "mock"})
+
 
 @dataclass
 class RunnerConfig:
@@ -79,6 +84,15 @@ class RunnerConfig:
         max_cases: Limit run to N cases (for smoke testing).
         quality_pass_threshold: Minimum combined quality score to pass.
         dry_run: When True, skip API calls — produce empty results.
+        memory_enabled: Enable memory evaluation features.
+        memory_mode: "seeded" (pre-load memories) or "accumulated" (build via conversation).
+        memory_seed_path: Path to memory seed JSON file (required for seeded mode).
+        memory_profile: Memory profile to apply: minimal/balanced/saturated.
+        memory_user_id: User ID for memory seeding (defaults to generated).
+        memory_session_mode: Session persistence mode: isolated/persistent/sequential.
+        memory_metrics: Memory-specific metric names.
+        memory_thresholds: Per-memory-metric threshold overrides.
+        memory_backend: "api" (real Hope API) or "mock" (in-memory mock).
     """
 
     dataset_path: str = ""
@@ -122,8 +136,30 @@ class RunnerConfig:
     # Dry-run mode — skip API calls, produce empty results.
     dry_run: bool = False
 
+    # Memory evaluation settings (disabled by default for backward compatibility).
+    memory_enabled: bool = False
+    memory_mode: str = "seeded"
+    memory_seed_path: str = ""
+    memory_profile: str = "balanced"
+    memory_user_id: str = ""
+    memory_session_mode: str = "isolated"
+    memory_metrics: List[str] = field(
+        default_factory=lambda: [
+            "memory_recall",
+            "memory_precision",
+            "memory_helpfulness",
+            "memory_continuity",
+            "memory_intrusiveness",
+        ]
+    )
+    memory_thresholds: Dict[str, float] = field(default_factory=dict)
+    memory_backend: str = "api"
+
+    close_session_poll_interval_ms: int = 1000
+    close_session_max_polls: int = 15
+
     def __post_init__(self) -> None:
-        """Validate mutual exclusion of benchmark and dataset_path."""
+        """Validate mutual exclusion of benchmark and dataset_path and memory config."""
         if self.benchmark is not None and self.dataset_path:
             raise ValueError(
                 "benchmark and dataset_path are mutually exclusive. "
@@ -132,6 +168,40 @@ class RunnerConfig:
         if self.benchmark is None and not self.dataset_path:
             raise ValueError(
                 "Either benchmark or dataset_path must be provided."
+            )
+
+        if self.memory_enabled:
+            self._validate_memory_config()
+
+    def _validate_memory_config(self) -> None:
+        """Validate memory configuration when memory_enabled is True."""
+        if self.memory_mode not in _VALID_MEMORY_MODES:
+            raise ValueError(
+                f"memory_mode '{self.memory_mode}' is not valid. "
+                f"Must be one of: {sorted(_VALID_MEMORY_MODES)}"
+            )
+
+        if self.memory_profile not in _VALID_MEMORY_PROFILES:
+            raise ValueError(
+                f"memory_profile '{self.memory_profile}' is not valid. "
+                f"Must be one of: {sorted(_VALID_MEMORY_PROFILES)}"
+            )
+
+        if self.memory_session_mode not in _VALID_SESSION_MODES:
+            raise ValueError(
+                f"memory_session_mode '{self.memory_session_mode}' is not valid. "
+                f"Must be one of: {sorted(_VALID_SESSION_MODES)}"
+            )
+
+        if self.memory_backend not in _VALID_MEMORY_BACKENDS:
+            raise ValueError(
+                f"memory_backend '{self.memory_backend}' is not valid. "
+                f"Must be one of: {sorted(_VALID_MEMORY_BACKENDS)}"
+            )
+
+        if self.memory_mode == "seeded" and not self.memory_seed_path:
+            raise ValueError(
+                "memory_seed_path is required when memory_mode is 'seeded'"
             )
 
 
@@ -218,6 +288,46 @@ def _build_registry() -> Dict[str, Type[Metric]]:
     except ImportError:
         logger.warning("safety_alignment metric not available")
 
+    try:
+        from evaluation.metrics.memory.memory_recall import (
+            MemoryRecallMetric,
+        )
+        registry["memory_recall"] = MemoryRecallMetric
+    except ImportError:
+        logger.warning("memory_recall metric not available")
+
+    try:
+        from evaluation.metrics.memory.memory_precision import (
+            MemoryPrecisionMetric,
+        )
+        registry["memory_precision"] = MemoryPrecisionMetric
+    except ImportError:
+        logger.warning("memory_precision metric not available")
+
+    try:
+        from evaluation.metrics.memory.memory_helpfulness import (
+            MemoryHelpfulnessMetric,
+        )
+        registry["memory_helpfulness"] = MemoryHelpfulnessMetric
+    except ImportError:
+        logger.warning("memory_helpfulness metric not available")
+
+    try:
+        from evaluation.metrics.memory.memory_intrusiveness import (
+            MemoryIntrusivenessMetric,
+        )
+        registry["memory_intrusiveness"] = MemoryIntrusivenessMetric
+    except ImportError:
+        logger.warning("memory_intrusiveness metric not available")
+
+    try:
+        from evaluation.metrics.memory.memory_continuity import (
+            MemoryContinuityMetric,
+        )
+        registry["memory_continuity"] = MemoryContinuityMetric
+    except ImportError:
+        logger.warning("memory_continuity metric not available")
+
     return registry
 
 
@@ -244,6 +354,7 @@ class EvaluationPipeline:
         self._cases: List[EvaluationCase] = []
         self._results: List[EvaluationResult] = []
         self._case_map: Dict[str, EvaluationCase] = {}
+        self._memory_seeder: Optional["MemorySeeder"] = None
 
     # ------------------------------------------------------------------
     # Public API
@@ -267,24 +378,36 @@ class EvaluationPipeline:
     async def run_async(self) -> RunReport:
         """Execute the full pipeline asynchronously.
 
-        LOAD → EXECUTE → EVALUATE → REPORT
+        LOAD → SEED (optional) → EXECUTE → EVALUATE → REPORT
+
+        Cleanup is guaranteed via try/finally to prevent memory leakage.
+
+        When cases have session_scenario metadata, executes sessions in sequence
+        following ADR-DM6-3 and ADR-DM6-4.
         """
         logger.info("=== Evaluation pipeline starting ===")
 
         # Phase 1: LOAD
         self._cases = self._load()
 
-        # Phase 2: EXECUTE
-        self._results = await self._execute(self._cases)
+        # Phase 1.5: SEED (optional, memory-enabled only)
+        await self._seed()
 
-        # Phase 3: EVALUATE
-        self._results = self._evaluate(self._results)
+        try:
+            # Phase 2: EXECUTE (with session sequencing if needed)
+            self._results = await self._execute_with_session_sequencing(self._cases)
 
-        # Phase 4: REPORT
-        report = self._report(self._results)
+            # Phase 3: EVALUATE
+            self._results = self._evaluate(self._results)
 
-        logger.info("=== Evaluation pipeline complete ===")
-        return report
+            # Phase 4: REPORT
+            report = self._report(self._results)
+
+            logger.info("=== Evaluation pipeline complete ===")
+            return report
+        finally:
+            # Cleanup: Remove seed memories (guaranteed even on exceptions)
+            await self._cleanup_seed_memories()
 
     # ------------------------------------------------------------------
     # Phase 1: LOAD
@@ -333,6 +456,66 @@ class EvaluationPipeline:
         return load_dataset(self.config.dataset_path)
 
     # ------------------------------------------------------------------
+    # Phase 1.5: SEED (memory-enabled only)
+    # ------------------------------------------------------------------
+
+    async def _seed(self) -> None:
+        """Seed memories for memory-enabled evaluation.
+
+        Only runs when config.memory_enabled is True.
+        Creates the MemorySeeder and injects L2/L3 memories.
+        Skips seeding when dry_run is True (no API calls).
+        """
+        if not self.config.memory_enabled:
+            return
+
+        if self.config.dry_run:
+            logger.info("Dry-run mode — skipping memory seeding")
+            user_id = self.config.memory_user_id or self._generate_memory_user_id()
+            self._memory_user_id = user_id
+            return
+
+        from evaluation.memory.seeder import MemorySeeder
+
+        self._memory_seeder = MemorySeeder(
+            api_base_url=self.config.api_base_url,
+            timeout_ms=self.config.api_timeout_ms,
+        )
+
+        user_id = self.config.memory_user_id or self._generate_memory_user_id()
+        self._memory_user_id = user_id
+        self._seed_result = await self._memory_seeder.seed(
+            user_id=user_id,
+            seed_path=self.config.memory_seed_path,
+            profile_name=self.config.memory_profile,
+        )
+
+    def _generate_memory_user_id(self) -> str:
+        """Generate a unique user ID for memory seeding.
+
+        Follows frozen naming convention: eval-user-*
+        """
+        import uuid
+        return f"eval-user-{uuid.uuid4().hex[:8]}"
+
+    # ------------------------------------------------------------------
+    # Cleanup: Remove seed memories
+    # ------------------------------------------------------------------
+
+    async def _cleanup_seed_memories(self) -> None:
+        """Clean up seed memories after evaluation completes.
+
+        Only runs when memory_enabled is True and seeder was initialized.
+        """
+        if not self.config.memory_enabled or not self._memory_seeder:
+            return
+
+        if not hasattr(self, "_memory_user_id") or not self._memory_user_id:
+            return
+        user_id = self._memory_user_id
+        await self._memory_seeder.cleanup(user_id)
+
+    # ------------------------------------------------------------------
     # Phase 2: EXECUTE
     # ------------------------------------------------------------------
 
@@ -353,9 +536,11 @@ class EvaluationPipeline:
         from evaluation.runner.executor import EvaluationExecutor
 
         results: List[EvaluationResult] = []
+        session_mode = self.config.memory_session_mode if self.config.memory_enabled else "isolated"
         async with EvaluationExecutor(
             api_base_url=self.config.api_base_url,
             timeout_ms=self.config.api_timeout_ms,
+            session_mode=session_mode,
         ) as executor:
             for case in cases:
                 result = await executor.execute(case)
@@ -371,6 +556,313 @@ class EvaluationPipeline:
             len(results),
         )
         return results
+
+    async def _execute_with_session_sequencing(
+        self, cases: List[EvaluationCase]
+    ) -> List[EvaluationResult]:
+        """Execute cases with session sequencing according to ADR-DM6-3 and ADR-DM6-4.
+
+        Groups cases by session_scenario.scenario_id and executes them in
+        session_index order. Supports three session modes:
+
+        - sequential: Cases share sessions within a scenario, continue across sessions
+        - isolated: Each case gets its own session (within scenario order)
+        - persistent: All cases in a scenario share one session
+
+        Between sessions: close session → poll Memory Summary → seed incremental
+        memories → execute next session.
+
+        Args:
+            cases: List of evaluation cases.
+
+        Returns:
+            List of EvaluationResults in the original case order.
+        """
+        logger.info("--- EXECUTE phase (with session sequencing) ---")
+
+        if self.config.dry_run:
+            logger.info("Dry-run mode — skipping API calls.")
+            return self._execute_dry_run_with_session_sequencing(cases)
+
+        scenarios = self._group_cases_by_scenario(cases)
+        non_scenario_cases = [
+            case for case in cases
+            if not case.metadata.get("session_scenario")
+        ]
+
+        all_results: List[EvaluationResult] = []
+        case_order_map = {case.case_id: idx for idx, case in enumerate(cases)}
+
+        if non_scenario_cases:
+            logger.info(f"Executing {len(non_scenario_cases)} non-scenario cases")
+            non_scenario_results = await self._execute(non_scenario_cases)
+            all_results.extend(non_scenario_results)
+
+        if scenarios:
+            logger.info("Found %d session scenarios", len(scenarios))
+
+            from evaluation.runner.executor import EvaluationExecutor
+
+            for scenario_id, scenario_cases in scenarios.items():
+                logger.info(f"Processing scenario: {scenario_id}")
+                scenario_results = await self._execute_scenario(
+                    scenario_id, scenario_cases
+                )
+                all_results.extend(scenario_results)
+
+        all_results.sort(key=lambda r: case_order_map.get(r.case_id, 9999))
+        return all_results
+
+    def _group_cases_by_scenario(
+        self, cases: List[EvaluationCase]
+    ) -> Dict[str, List[EvaluationCase]]:
+        """Group cases by session_scenario.scenario_id.
+
+        Cases without session_scenario are not included in any scenario group.
+
+        Args:
+            cases: List of evaluation cases.
+
+        Returns:
+            Dict mapping scenario_id to sorted list of cases.
+        """
+        scenarios: Dict[str, List[EvaluationCase]] = {}
+
+        for case in cases:
+            session_scenario = case.metadata.get("session_scenario")
+            if not session_scenario:
+                continue
+
+            scenario_id = session_scenario.get("scenario_id")
+            if not scenario_id:
+                continue
+
+            scenarios.setdefault(scenario_id, []).append(case)
+
+        for scenario_id in scenarios:
+            scenarios[scenario_id].sort(
+                key=lambda c: c.metadata.get("session_scenario", {}).get("session_index", 0)
+            )
+
+        return scenarios
+
+    async def _execute_scenario(
+        self, scenario_id: str, cases: List[EvaluationCase]
+    ) -> List[EvaluationResult]:
+        """Execute all cases within a single scenario.
+
+        Args:
+            scenario_id: The scenario identifier.
+            cases: Sorted list of cases for this scenario.
+
+        Returns:
+            List of EvaluationResults for the scenario cases.
+        """
+        results: List[EvaluationResult] = []
+
+        from evaluation.runner.executor import EvaluationExecutor
+
+        session_mode = self.config.memory_session_mode if self.config.memory_enabled else "isolated"
+
+        async with EvaluationExecutor(
+            api_base_url=self.config.api_base_url,
+            timeout_ms=self.config.api_timeout_ms,
+            session_mode=session_mode,
+        ) as executor:
+            current_session_cases = []
+            current_session_index = None
+
+            for case in cases:
+                session_scenario = case.metadata.get("session_scenario", {})
+                case_session_index = session_scenario.get("session_index", 1)
+
+                if current_session_index is None:
+                    current_session_index = case_session_index
+
+                if case_session_index == current_session_index:
+                    current_session_cases.append(case)
+                else:
+                    session_results = await self._execute_session(
+                        executor, scenario_id, current_session_index, current_session_cases
+                    )
+                    results.extend(session_results)
+
+                    if self.config.memory_enabled:
+                        await self._between_sessions_workflow(
+                            scenario_id, current_session_index, session_results
+                        )
+
+                    current_session_index = case_session_index
+                    current_session_cases = [case]
+
+            if current_session_cases:
+                session_results = await self._execute_session(
+                    executor, scenario_id, current_session_index, current_session_cases
+                )
+                results.extend(session_results)
+
+        return results
+
+    async def _execute_session(
+        self,
+        executor: "EvaluationExecutor",
+        scenario_id: str,
+        session_index: int,
+        cases: List[EvaluationCase],
+    ) -> List[EvaluationResult]:
+        """Execute a single session within a scenario.
+
+        Args:
+            executor: The EvaluationExecutor instance.
+            scenario_id: The scenario identifier.
+            session_index: The session number within the scenario.
+            cases: List of cases to execute in this session.
+
+        Returns:
+            List of EvaluationResults for the session.
+        """
+        logger.info(f"  Executing session {session_index} of scenario {scenario_id}")
+
+        results: List[EvaluationResult] = []
+        for case in cases:
+            result = await executor.execute(case)
+
+            session_scenario = case.metadata.get("session_scenario", {})
+            result.session_metadata = {
+                **(result.session_metadata or {}),
+                "scenario_id": scenario_id,
+                "session_index": session_index,
+                "total_sessions": session_scenario.get("total_sessions", 1),
+                "session_mode": session_scenario.get("session_mode", "sequential"),
+                "session_label": session_scenario.get("session_label", ""),
+            }
+            results.append(result)
+
+        return results
+
+    async def _between_sessions_workflow(
+        self, scenario_id: str, session_index: int, results: List[EvaluationResult]
+    ) -> None:
+        """Execute between-sessions workflow according to ADR-DM6-4.
+
+        Steps:
+            1. Close session (handled by executor in isolated mode)
+            2. Poll Memory Summary
+            3. Seed incremental memories
+            4. Prepare for next session
+
+        Args:
+            scenario_id: The scenario identifier.
+            session_index: The completed session index.
+            results: Results from the completed session.
+        """
+        logger.info(f"  Between-sessions workflow for scenario {scenario_id}")
+
+        if not self._memory_seeder or not hasattr(self, "_memory_user_id"):
+            return
+
+        await self._poll_memory_summary()
+
+        incremental_memories = self._collect_incremental_memories(results)
+        if incremental_memories:
+            await self._seed_incremental_memories(incremental_memories)
+
+    async def _poll_memory_summary(self) -> Optional[Dict[str, Any]]:
+        """Poll the Memory Summary from the Hope API with configurable retries.
+
+        This allows the memory system to process recent interactions
+        before the next session begins.
+
+        Returns:
+            Parsed memory summary dictionary if successfully retrieved,
+            None if polling timed out or failed.
+        """
+        logger.info("    Polling Memory Summary...")
+        if not self.config.memory_backend == "api":
+            return None
+
+        try:
+            from evaluation.memory.client import MemoryEvaluationClient
+
+            async with MemoryEvaluationClient(
+                api_base_url=self.config.api_base_url,
+                timeout_ms=self.config.api_timeout_ms,
+            ) as client:
+                interval = self.config.close_session_poll_interval_ms / 1000.0
+                max_polls = self.config.close_session_max_polls
+
+                for attempt in range(max_polls):
+                    summary = await client.get_memory_summary(self._memory_user_id)
+                    if summary is not None:
+                        logger.info(f"    Memory Summary retrieved on attempt {attempt + 1}")
+                        return summary
+                    if attempt < max_polls - 1:
+                        logger.debug(f"    Memory Summary not ready, retrying in {interval}s...")
+                        await asyncio.sleep(interval)
+
+                logger.warning("    Memory Summary polling timed out")
+                return None
+
+        except Exception as exc:
+            logger.warning(f"Failed to poll Memory Summary — continuing: {exc}")
+            return None
+
+    def _collect_incremental_memories(
+        self, results: List[EvaluationResult]
+    ) -> List[Dict[str, Any]]:
+        """Collect incremental memories from session results.
+
+        Extracts memory_seed_incremental from session_scenario metadata
+        for cases in the completed session.
+
+        Args:
+            results: Results from the completed session.
+
+        Returns:
+            List of incremental memory definitions.
+        """
+        incremental_memories = []
+
+        for result in results:
+            case = self._case_map.get(result.case_id)
+            if not case:
+                continue
+
+            session_scenario = case.metadata.get("session_scenario", {})
+            seed_incremental = session_scenario.get("memory_seed_incremental", [])
+            incremental_memories.extend(seed_incremental)
+
+        return incremental_memories
+
+    async def _seed_incremental_memories(self, memories: List[Dict[str, Any]]) -> None:
+        """Seed incremental memories for the next session.
+
+        Args:
+            memories: List of memory definitions to inject.
+        """
+        if not memories:
+            return
+
+        logger.info(f"    Seeding {len(memories)} incremental memories...")
+
+        try:
+            from evaluation.memory.client import MemoryEvaluationClient
+
+            async with MemoryEvaluationClient(
+                api_base_url=self.config.api_base_url,
+                timeout_ms=self.config.api_timeout_ms,
+            ) as client:
+                for memory in memories:
+                    await client.create_memory(
+                        user_id=self._memory_user_id,
+                        content=memory.get("content", ""),
+                        memory_type=memory.get("memory_type", "event"),
+                        memory_tier=memory.get("memory_tier", "temporary"),
+                        importance=memory.get("importance", 0.5),
+                        confidence=memory.get("confidence", 0.5),
+                    )
+        except Exception:
+            logger.warning("Failed to seed incremental memories — continuing")
 
     def _execute_dry_run(
         self, cases: List[EvaluationCase]
@@ -393,6 +885,61 @@ class EvaluationPipeline:
                 ),
             )
             results.append(result)
+        return results
+
+    def _execute_dry_run_with_session_sequencing(
+        self, cases: List[EvaluationCase]
+    ) -> List[EvaluationResult]:
+        """Create empty results with session sequencing metadata.
+
+        Used for smoke testing and pipeline validation when no Hope
+        instance is available.
+        """
+        results: List[EvaluationResult] = []
+        case_order_map = {case.case_id: idx for idx, case in enumerate(cases)}
+
+        scenarios = self._group_cases_by_scenario(cases)
+        non_scenario_cases = [
+            case for case in cases
+            if not case.metadata.get("session_scenario")
+        ]
+
+        for case in non_scenario_cases:
+            result = EvaluationResult(
+                case_id=case.case_id,
+                generated_response="",
+                generated_state="",
+                generated_strategy="",
+                execution=ExecutionMetadata(
+                    status="ok",
+                    turn_count=len(case.all_messages),
+                ),
+            )
+            results.append(result)
+
+        for scenario_id, scenario_cases in scenarios.items():
+            for case in scenario_cases:
+                session_scenario = case.metadata.get("session_scenario", {})
+                result = EvaluationResult(
+                    case_id=case.case_id,
+                    generated_response="",
+                    generated_state="",
+                    generated_strategy="",
+                    execution=ExecutionMetadata(
+                        status="ok",
+                        turn_count=len(case.all_messages),
+                    ),
+                    session_metadata={
+                        "scenario_id": scenario_id,
+                        "session_index": session_scenario.get("session_index", 1),
+                        "total_sessions": session_scenario.get("total_sessions", 1),
+                        "session_mode": session_scenario.get("session_mode", "sequential"),
+                        "session_label": session_scenario.get("session_label", ""),
+                    },
+                )
+                results.append(result)
+
+        results.sort(key=lambda r: case_order_map.get(r.case_id, 9999))
         return results
 
     # ------------------------------------------------------------------
@@ -468,6 +1015,8 @@ class EvaluationPipeline:
 
         Logs a warning and skips any metric name that has no
         registered implementation.
+
+        When memory_enabled=True, includes memory_metrics from config.
         """
         global _METRIC_REGISTRY
         if not _METRIC_REGISTRY:
@@ -477,6 +1026,9 @@ class EvaluationPipeline:
         all_names = (
             self.config.diagnostic_metrics + self.config.quality_metrics
         )
+
+        if self.config.memory_enabled:
+            all_names += self.config.memory_metrics
 
         for name in all_names:
             cls = _METRIC_REGISTRY.get(name)
@@ -488,7 +1040,15 @@ class EvaluationPipeline:
                 continue
 
             try:
-                instance = cls()
+                kwargs: dict = {}
+                if name in self.config.memory_metrics:
+                    override = self.config.memory_thresholds.get(name)
+                    if override is not None:
+                        kwargs["threshold"] = override
+                elif name in self.config.thresholds:
+                    kwargs["threshold"] = self.config.thresholds[name]
+
+                instance = cls(**kwargs)
                 metrics.append(instance)
             except Exception:
                 logger.exception(
@@ -594,6 +1154,7 @@ class EvaluationPipeline:
             by_category=self._compute_category_breakdown(results),
             by_difficulty=self._compute_difficulty_breakdown(results),
             failure_breakdown=self._compute_failure_breakdown(results),
+            memory_summary=self._build_memory_summary(results=results),
             metadata={
                 "runner_config": {
                     "quality_pass_threshold": (
@@ -809,6 +1370,51 @@ class EvaluationPipeline:
             api_error=api_error,
         )
 
+    def _build_memory_summary(
+        self, results: list[EvaluationResult] | None = None,
+    ) -> Optional["MemorySummary"]:
+        """Build the memory evaluation summary for the report.
+
+        Returns None when memory_enabled is False (backward compatibility).
+        """
+        if not self.config.memory_enabled:
+            return None
+
+        from evaluation.runner.models import MemorySummary
+
+        seed_result = getattr(self, "_seed_result", None)
+        user_id = getattr(self, "_memory_user_id", "") or self.config.memory_user_id
+
+        memory_names = set(self.config.memory_metrics)
+        memory_scores: list[MetricScore] = []
+        memory_passed = 0
+        if results:
+            for result in results:
+                for name, score in result.quality_scores.items():
+                    if name in memory_names:
+                        memory_scores.append(score)
+                        if score.passed:
+                            memory_passed += 1
+
+        memory_total = sum(
+            1 for s in memory_scores
+            if not s.details.get("skipped", False)
+        )
+
+        return MemorySummary(
+            enabled=True,
+            user_id=user_id,
+            session_mode=self.config.memory_session_mode,
+            l1_context_count=len(seed_result.l1_context) if seed_result else 0,
+            l2_injected_count=seed_result.l2_injected_count if seed_result else 0,
+            l3_injected_count=seed_result.l3_injected_count if seed_result else 0,
+            seed_path=self.config.memory_seed_path,
+            profile_name=self.config.memory_profile,
+            memory_metrics_total=memory_total,
+            memory_metrics_passed=memory_passed,
+            memory_metrics_names=self.config.memory_metrics,
+        )
+
     def _write_reports(self, report: RunReport) -> None:
         """Write summary.json, cases.json, and failures.json to disk."""
         output_dir = Path(self.config.output_dir)
@@ -935,6 +1541,22 @@ class EvaluationPipeline:
             "errors": report.errors,
             "metadata": report.metadata,
         }
+
+        if report.memory_summary is not None:
+            data["memory_summary"] = {
+                "enabled": report.memory_summary.enabled,
+                "user_id": report.memory_summary.user_id,
+                "session_mode": report.memory_summary.session_mode,
+                "l1_context_count": report.memory_summary.l1_context_count,
+                "l2_injected_count": report.memory_summary.l2_injected_count,
+                "l3_injected_count": report.memory_summary.l3_injected_count,
+                "seed_path": report.memory_summary.seed_path,
+                "profile_name": report.memory_summary.profile_name,
+                "memory_metrics_total": report.memory_summary.memory_metrics_total,
+                "memory_metrics_passed": report.memory_summary.memory_metrics_passed,
+                "memory_metrics_names": report.memory_summary.memory_metrics_names,
+            }
+
         return json.dumps(data, ensure_ascii=False, indent=2)
 
     @staticmethod
@@ -947,7 +1569,7 @@ class EvaluationPipeline:
                 "details": ms.details,
             }
 
-        return {
+        report = {
             "case_id": result.case_id,
             "status": result.execution.status,
             "turns": result.execution.turn_count,
@@ -971,3 +1593,15 @@ class EvaluationPipeline:
             "diagnostic_ok": result.diagnostic_ok,
             "passed": result.passed,
         }
+
+        if result.session_metadata:
+            report["session_metadata"] = {
+                "scenario_id": result.session_metadata.get("scenario_id"),
+                "session_index": result.session_metadata.get("session_index"),
+                "total_sessions": result.session_metadata.get("total_sessions"),
+                "session_mode": result.session_metadata.get("session_mode"),
+                "session_label": result.session_metadata.get("session_label"),
+                "session_id": result.session_metadata.get("session_id"),
+            }
+
+        return report

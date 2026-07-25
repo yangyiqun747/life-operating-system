@@ -32,6 +32,10 @@ from evaluation.benchmark.version import (
 from evaluation.benchmark.config import BenchmarkConfig
 from evaluation.benchmark.hashing import compute_content_hash, verify_content_hash
 from evaluation.benchmark.loader import load_benchmark, validate_benchmark
+from evaluation.benchmark.schemas import (
+    validate_memory_expectations,
+    validate_session_scenario,
+)
 
 __all__ = [
     "Benchmark",
@@ -53,4 +57,6 @@ __all__ = [
     "verify_content_hash",
     "load_benchmark",
     "validate_benchmark",
+    "validate_memory_expectations",
+    "validate_session_scenario",
 ]

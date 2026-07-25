@@ -38,6 +38,10 @@ from evaluation.benchmark.models import (
     VALID_CHANGE_TYPES,
     VALID_TIERS,
 )
+from evaluation.benchmark.schemas import (
+    validate_memory_expectations,
+    validate_session_scenario,
+)
 from evaluation.benchmark.version import parse_version, is_valid_version
 
 
@@ -75,6 +79,8 @@ def _parse_benchmark_case(data: Dict[str, Any]) -> BenchmarkCase:
         secondary_tags=data.get("secondary_tags", []),
         evaluation_notes=data.get("evaluation_notes", ""),
         metadata=data.get("metadata", {}),
+        memory_expectations=data.get("memory_expectations"),
+        session_scenario=data.get("session_scenario"),
     )
 
 
@@ -122,6 +128,7 @@ def validate_benchmark(benchmark: Benchmark) -> List[BenchmarkValidationError]:
     errors.extend(_validate_changelog_entries(benchmark))
     errors.extend(_validate_content_hash(benchmark))
     errors.extend(_validate_benchmark_lifecycle(benchmark))
+    errors.extend(_validate_memory_fields(benchmark))
 
     return errors
 
@@ -507,6 +514,26 @@ def _validate_benchmark_lifecycle(
                     context={"released": benchmark.released},
                 )
             )
+
+    return errors
+
+
+def _validate_memory_fields(benchmark: Benchmark) -> List[BenchmarkValidationError]:
+    """Validate memory_expectations and session_scenario fields on cases.
+
+    Performs schema validation for DM-6 memory benchmark fields:
+        - memory_expectations: schema v1 validation
+        - session_scenario: schema v1 validation
+
+    Both fields are optional. Validation only runs when fields are present.
+    """
+    errors: List[BenchmarkValidationError] = []
+
+    for case in benchmark.cases:
+        errors.extend(
+            validate_memory_expectations(case.memory_expectations, case.case_id)
+        )
+        errors.extend(validate_session_scenario(case.session_scenario, case.case_id))
 
     return errors
 
