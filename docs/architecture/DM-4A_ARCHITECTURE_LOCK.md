@@ -840,11 +840,11 @@ Per DM-3A/DM-3B scope — these documents were read during verification but not 
 
 | Document | Reason |
 |----------|--------|
-| `DM-3_ARCHITECTURE_FREEZE_REPORT.md` | Source document — historical record |
-| `DM-3A_ARCHITECTURE_RECONCILIATION.md` | Approved ADRs — governing authority |
-| `DM-3B_DOCUMENTATION_SYNCHRONIZATION.md` | DM-3B deliverable — historical record |
-| `SPRINT5.1_IMPLEMENTATION_REPORT.md` | Implementation report — read-only |
-| `SPRINT5_1_IMPLEMENTATION_WORK_BREAKDOWN.md` | Work breakdown — reference |
+| [DM-3_ARCHITECTURE_FREEZE_REPORT.md](DM-3_ARCHITECTURE_FREEZE_REPORT.md) | Source document — historical record |
+| [DM-3A_ARCHITECTURE_RECONCILIATION.md](DM-3A_ARCHITECTURE_RECONCILIATION.md) | Approved ADRs — governing authority |
+| [DM-3B_DOCUMENTATION_SYNCHRONIZATION.md](../reviews/DM-3B_DOCUMENTATION_SYNCHRONIZATION.md) | DM-3B deliverable — historical record |
+| [SPRINT5.1_IMPLEMENTATION_REPORT.md](../implementation/SPRINT5.1_IMPLEMENTATION_REPORT.md) | Implementation report — read-only |
+| [SPRINT5_1_IMPLEMENTATION_WORK_BREAKDOWN.md](../implementation/SPRINT5_1_IMPLEMENTATION_WORK_BREAKDOWN.md) | Work breakdown — reference |
 | `DM-4_DESIGN.md` | DM-4 analyzer design — reference |
 | `08_HOPE_ENGINE_V2_CONTRACT.md` | Pre-dates Memory system |
 | All `backend/` files | Implementation code — not architecture |

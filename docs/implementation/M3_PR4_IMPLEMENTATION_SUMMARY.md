@@ -2,7 +2,7 @@
 
 ## Overview
 
-Implemented **M3 PR-4 Integration** according to DM-5E_M3_PR4_IMPLEMENTATION_CONTRACT.md. This PR completes the final wire-up for the Memory Evaluation system, including NB-J-1 fix, threshold injection, MemorySummary enrichment, and comprehensive integration tests.
+Implemented **M3 PR-4 Integration** according to [DM-5E_M3_PR4_IMPLEMENTATION_CONTRACT.md](../architecture/DM-5E_M3_PR4_IMPLEMENTATION_CONTRACT.md). This PR completes the final wire-up for the Memory Evaluation system, including NB-J-1 fix, threshold injection, MemorySummary enrichment, and comprehensive integration tests.
 
 ---
 

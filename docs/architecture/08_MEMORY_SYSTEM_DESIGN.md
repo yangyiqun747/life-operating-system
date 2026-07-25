@@ -5,7 +5,7 @@
 **Date:** 2026-07-23
 **Sprint:** Sprint 5.2 — Real Memory Layer
 **Dependencies:** DM-6 (Memory Benchmark) ✅ · Sprint 5.1 (Memory Foundation) · Hope Engine V2
-**References:** [08_MEMORY_SYSTEM.md](08_MEMORY_SYSTEM.md) · [09_MEMORY_GOVERNANCE.md](09_MEMORY_GOVERNANCE.md) · [10_MEMORY_EVALUATION.md](10_MEMORY_EVALUATION.md) · [DM-6 Contract](../DM-6_MEMORY_BENCHMARK_CONTRACT.md)
+**References:** [08_MEMORY_SYSTEM.md](08_MEMORY_SYSTEM.md) · [09_MEMORY_GOVERNANCE.md](09_MEMORY_GOVERNANCE.md) · [10_MEMORY_EVALUATION.md](10_MEMORY_EVALUATION.md) · [DM-6 Contract](DM-6_MEMORY_BENCHMARK_CONTRACT.md)
 
 ---
 

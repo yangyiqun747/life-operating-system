@@ -13,7 +13,7 @@
 - MODIFIED: `backend/api/memory.py`
 - MODIFIED: `backend/api/router.py`
 
-**Review Basis:** DM-4D_M2_REVIEW_CHECKLIST.md · DM-4_MILESTONE_EXECUTION_PLAN.md §5 · 10_MEMORY_EVALUATION.md §1–§3 · DM-4A_ARCHITECTURE_LOCK.md §11
+**Review Basis:** [DM-4D_M2_REVIEW_CHECKLIST.md](DM-4D_M2_REVIEW_CHECKLIST.md) · [DM-4_MILESTONE_EXECUTION_PLAN.md](../implementation/DM-4_MILESTONE_EXECUTION_PLAN.md) §5 · [10_MEMORY_EVALUATION.md](../architecture/10_MEMORY_EVALUATION.md) §1–§3 · [DM-4A_ARCHITECTURE_LOCK.md](../architecture/DM-4A_ARCHITECTURE_LOCK.md) §11
 
 ---
 

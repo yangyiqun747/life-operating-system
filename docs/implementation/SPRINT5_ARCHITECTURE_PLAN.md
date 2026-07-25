@@ -192,7 +192,7 @@ The CQE Framework (1224 tests) evaluates mock data. The first real evaluation ru
 
 ### 4.1 The Fork in the Road
 
-The original V2 design document (`HOPE_INTELLIGENCE_CORE_V2_DESIGN.md`) planned:
+The original V2 design document ([HOPE_INTELLIGENCE_CORE_V2_DESIGN.md](../architecture/HOPE_INTELLIGENCE_CORE_V2_DESIGN.md)) planned:
 
 ```
 Sprint 4: Safety Layer + Database Foundation

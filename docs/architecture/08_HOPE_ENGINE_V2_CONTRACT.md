@@ -5,7 +5,7 @@
 **Date:** 2026-07-16
 **Applies to:** `backend/engine/` — all modules
 **Supersedes:** Sprint 2 contract (coordinator.py docstring §Boundaries)
-**Design Source:** `HOPE_INTELLIGENCE_CORE_V2_DESIGN.md` (approved)
+**Design Source:** [HOPE_INTELLIGENCE_CORE_V2_DESIGN.md](HOPE_INTELLIGENCE_CORE_V2_DESIGN.md) (approved)
 
 ---
 
@@ -32,7 +32,7 @@ This contract defines the **exact boundaries, interfaces, and rules** for all V2
 
 ## 1.2 Relationship to Design Document
 
-The [HOPE_INTELLIGENCE_CORE_V2_DESIGN.md](../../HOPE_INTELLIGENCE_CORE_V2_DESIGN.md) defines the **why** and **how** — architecture rationale, processing pipelines, prompt design, sprint plans. This contract defines the **what must be true** — exact interfaces, exact rules, exact boundaries. The design document is guidance; this contract is law.
+The [HOPE_INTELLIGENCE_CORE_V2_DESIGN.md](HOPE_INTELLIGENCE_CORE_V2_DESIGN.md) defines the **why** and **how** — architecture rationale, processing pipelines, prompt design, sprint plans. This contract defines the **what must be true** — exact interfaces, exact rules, exact boundaries. The design document is guidance; this contract is law.
 
 ## 1.3 Contract Principles
 
@@ -1105,8 +1105,8 @@ Before V2.0 ships:
 
 # Appendix B: References
 
-- [HOPE_INTELLIGENCE_CORE_V2_DESIGN.md](../../HOPE_INTELLIGENCE_CORE_V2_DESIGN.md) — Architecture design (rationale, pipelines, sprint details)
-- [CQE_V1_SYSTEM_ARCHITECTURE.md](../../CQE_V1_SYSTEM_ARCHITECTURE.md) — CQE Framework architecture
+- [HOPE_INTELLIGENCE_CORE_V2_DESIGN.md](HOPE_INTELLIGENCE_CORE_V2_DESIGN.md) — Architecture design (rationale, pipelines, sprint details)
+- [CQE_V1_SYSTEM_ARCHITECTURE.md](CQE_V1_SYSTEM_ARCHITECTURE.md) — CQE Framework architecture
 - [docs/architecture/07_HOPE_ENGINE.md](07_HOPE_ENGINE.md) — Hope Engine V1 specification
 - [docs/architecture/06_IMPLEMENTATION_PLAN.md](06_IMPLEMENTATION_PLAN.md) — V1 implementation plan
 - `backend/engine/coordinator.py` — V1 coordinator (baseline implementation)

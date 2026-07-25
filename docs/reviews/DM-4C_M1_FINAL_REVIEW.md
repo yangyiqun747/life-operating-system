@@ -412,7 +412,7 @@ Zero regressions from pre-M1 baseline.
 1. **Immediate (M2 PR-1):** Apply NB-1 fix — `dataclasses.asdict()` in `conversation_service.py:131`
 2. **M2:** Apply canonical field name mapping (`l3_memories` → `l3_injected` post-budget)
 3. **M2:** Create migration `004_memory_governance.py` with canonical `memory_retrieval_log` columns
-4. **M2:** Begin M2 implementation per `DM-4_MILESTONE_EXECUTION_PLAN.md` §5
+4. **M2:** Begin M2 implementation per [DM-4_MILESTONE_EXECUTION_PLAN.md](../implementation/DM-4_MILESTONE_EXECUTION_PLAN.md) §5
 
 ### Rollback Strategy
 

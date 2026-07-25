@@ -5,9 +5,9 @@
 **Reviewer:** CTO / Design Authority
 **Specification:** `docs/sprints/SPRINT_5_2_PR6_CQE_VALIDATION.md`
 **Architecture Basis:**
-- `docs/architecture/08_MEMORY_SYSTEM_DESIGN.md` (FROZEN)
-- `DM-6_MEMORY_BENCHMARK_CONTRACT.md` (FROZEN)
-- `CQE_V1_SYSTEM_ARCHITECTURE.md`
+- [docs/architecture/08_MEMORY_SYSTEM_DESIGN.md](../architecture/08_MEMORY_SYSTEM_DESIGN.md) (FROZEN)
+- [DM-6_MEMORY_BENCHMARK_CONTRACT.md](../architecture/DM-6_MEMORY_BENCHMARK_CONTRACT.md) (FROZEN)
+- [CQE_V1_SYSTEM_ARCHITECTURE.md](../architecture/CQE_V1_SYSTEM_ARCHITECTURE.md)
 
 ---
 
@@ -145,7 +145,7 @@ No new pipeline phases. No flow changes. Session sequencing is an EXECUTE sub-mo
 | Seed profile exists at specified path | ✅ `backend/evaluation/datasets/memory/memory_seed_v1_balanced.json` |
 | Content hash frozen in spec matches file | ⚠️ Verify at implementation time |
 | All 50 cases have valid memory_expectations (core + coverage) | ⚠️ Verify via `validate_benchmark()` |
-| All 9 memory types covered | ✅ Per DM6_PR2_IMPLEMENTATION_SUMMARY.md |
+| All 9 memory types covered | ✅ Per [DM6_PR2_IMPLEMENTATION_SUMMARY.md](../implementation/DM6_PR2_IMPLEMENTATION_SUMMARY.md) |
 | Seed alignment: 71 seeds, 0 orphans | ⚠️ Verify via `test_seed_alignment` |
 | Benchmark schema version = 1.0 | ✅ |
 

@@ -11,8 +11,8 @@ PR-4 is the final delivery of DM-6, completing the end-to-end validation of the 
 | File | Description |
 |------|-------------|
 | `backend/tests/test_runner/test_cqe_integration.py` | CQE integration tests (14 tests) |
-| `DM6_FINAL_VALIDATION.md` | Final validation report |
-| `DM6_PR4_IMPLEMENTATION_SUMMARY.md` | Implementation summary |
+| [DM6_FINAL_VALIDATION.md](DM6_FINAL_VALIDATION.md) | Final validation report |
+| [DM6_PR4_IMPLEMENTATION_SUMMARY.md](DM6_PR4_IMPLEMENTATION_SUMMARY.md) | Implementation summary |
 
 ### Modified Files
 
@@ -133,8 +133,8 @@ LOAD → SEED → EXECUTE → EVALUATE → REPORT
 ## 8. Deliverables
 
 1. **Integration tests**: `backend/tests/test_runner/test_cqe_integration.py` (14 tests)
-2. **Final validation report**: `DM6_FINAL_VALIDATION.md`
-3. **Implementation summary**: `DM6_PR4_IMPLEMENTATION_SUMMARY.md`
+2. **Final validation report**: [DM6_FINAL_VALIDATION.md](DM6_FINAL_VALIDATION.md)
+3. **Implementation summary**: [DM6_PR4_IMPLEMENTATION_SUMMARY.md](DM6_PR4_IMPLEMENTATION_SUMMARY.md)
 
 ## 9. Conclusion
 

@@ -43,7 +43,7 @@ The PR's actual work (RunnerConfig memory fields + EvaluationCase.memory_expecta
 
 ### 2.1 PR-1's Own Claims
 
-Per `PR_SUMMARY_M1_PR1.md`:
+Per [PR_SUMMARY_M1_PR1.md](../implementation/PR_SUMMARY_M1_PR1.md):
 
 | PR Label | What PR Does | File |
 |----------|-------------|------|
@@ -52,7 +52,7 @@ Per `PR_SUMMARY_M1_PR1.md`:
 
 ### 2.2 DM-4 M1 Actual Requirements
 
-Per `DM-4_MILESTONE_EXECUTION_PLAN.md` §4 Part A:
+Per [DM-4_MILESTONE_EXECUTION_PLAN.md](../implementation/DM-4_MILESTONE_EXECUTION_PLAN.md) §4 Part A:
 
 | ID | File | Required Change | Status |
 |----|------|----------------|--------|

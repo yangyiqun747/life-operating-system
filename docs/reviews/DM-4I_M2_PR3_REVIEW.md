@@ -3,7 +3,7 @@
 **Date:** 2026-07-21
 **Reviewer:** CTO / Design Authority
 **PR:** M2 PR-3 (EvaluationExecutor session modes)
-**Review Basis:** DM-4A_ARCHITECTURE_LOCK.md · 10_MEMORY_EVALUATION.md §2 · DM-4_MILESTONE_EXECUTION_PLAN.md §5
+**Review Basis:** [DM-4A_ARCHITECTURE_LOCK.md](../architecture/DM-4A_ARCHITECTURE_LOCK.md) · [10_MEMORY_EVALUATION.md](../architecture/10_MEMORY_EVALUATION.md) §2 · [DM-4_MILESTONE_EXECUTION_PLAN.md](../implementation/DM-4_MILESTONE_EXECUTION_PLAN.md) §5
 
 ---
 

@@ -8,7 +8,7 @@
 
 ## 1. Implementation Overview
 
-PR-1 implements the foundational schema and model extensions for DM-6 Memory Benchmark. All changes strictly follow the frozen [DM-6_MEMORY_BENCHMARK_CONTRACT.md](file:///C:/Users/杨艺群/Desktop/Life%20Operating%20System/DM-6_MEMORY_BENCHMARK_CONTRACT.md).
+PR-1 implements the foundational schema and model extensions for DM-6 Memory Benchmark. All changes strictly follow the frozen [DM-6_MEMORY_BENCHMARK_CONTRACT.md](../architecture/DM-6_MEMORY_BENCHMARK_CONTRACT.md).
 
 ### Scope
 

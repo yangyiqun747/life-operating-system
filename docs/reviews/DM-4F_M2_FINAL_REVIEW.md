@@ -4,7 +4,7 @@
 **Reviewer:** CTO / Design Authority
 **PR:** M2 PR-1 (post-DM-4E fixes)
 **Previous Verdict:** ❌ BLOCKED (DM-4E, 2026-07-19)
-**Review Basis:** DM-4D_M2_REVIEW_CHECKLIST.md · DM-4E_M2_PR1_REVIEW_REPORT.md · DM-4A_ARCHITECTURE_LOCK.md §11
+**Review Basis:** [DM-4D_M2_REVIEW_CHECKLIST.md](DM-4D_M2_REVIEW_CHECKLIST.md) · [DM-4E_M2_PR1_REVIEW_REPORT.md](DM-4E_M2_PR1_REVIEW_REPORT.md) · [DM-4A_ARCHITECTURE_LOCK.md](../architecture/DM-4A_ARCHITECTURE_LOCK.md) §11
 
 ---
 

@@ -3,7 +3,7 @@
 **Date:** 2026-07-21
 **Reviewer:** CTO / Design Authority
 **PR:** M2 PR-2 (NB-1 fix + NB-2 prefix fix + PromptBuilder verification)
-**Review Basis:** DM-4G_M2_FINAL_APPROVAL.md · DM-4A_ARCHITECTURE_LOCK.md §11 · 10_MEMORY_EVALUATION.md
+**Review Basis:** [DM-4G_M2_FINAL_APPROVAL.md](DM-4G_M2_FINAL_APPROVAL.md) · [DM-4A_ARCHITECTURE_LOCK.md](../architecture/DM-4A_ARCHITECTURE_LOCK.md) §11 · [10_MEMORY_EVALUATION.md](../architecture/10_MEMORY_EVALUATION.md)
 
 ---
 

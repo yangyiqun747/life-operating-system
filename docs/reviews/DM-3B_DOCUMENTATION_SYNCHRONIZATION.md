@@ -168,9 +168,9 @@ Per DM-3A instructions ("Do NOT modify implementation. Only reconcile architectu
 
 | Document | Reason |
 |----------|--------|
-| `DM-3_ARCHITECTURE_FREEZE_REPORT.md` | Source document — read-only |
-| `DM-3A_ARCHITECTURE_RECONCILIATION.md` | Approved ADRs — read-only |
-| `SPRINT5.1_IMPLEMENTATION_REPORT.md` | Implementation report — read-only |
+| [DM-3_ARCHITECTURE_FREEZE_REPORT.md](../architecture/DM-3_ARCHITECTURE_FREEZE_REPORT.md) | Source document — read-only |
+| [DM-3A_ARCHITECTURE_RECONCILIATION.md](../architecture/DM-3A_ARCHITECTURE_RECONCILIATION.md) | Approved ADRs — read-only |
+| [SPRINT5.1_IMPLEMENTATION_REPORT.md](../implementation/SPRINT5.1_IMPLEMENTATION_REPORT.md) | Implementation report — read-only |
 | `backend/db/models/memory_candidate.py` | Implementation code — deferred to IMP-1 (Sprint 5.2) |
 | `backend/api/conversation.py` | Implementation code — deferred to IMP-3 (Sprint 5.2) |
 | All other `backend/` files | Implementation code — out of scope |

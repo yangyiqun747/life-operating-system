@@ -4,7 +4,7 @@
 **Reviewer:** CTO / Design Authority
 **PR:** M2 PR-1 (post-DM-4F fix)
 **Review Chain:** DM-4E ❌ BLOCKED → DM-4F ⚠️ REQUEST CHANGES → DM-4G
-**Review Basis:** DM-4D_M2_REVIEW_CHECKLIST.md · DM-4F_M2_FINAL_REVIEW.md · DM-4A_ARCHITECTURE_LOCK.md §11 · 10_MEMORY_EVALUATION.md §1–§3
+**Review Basis:** [DM-4D_M2_REVIEW_CHECKLIST.md](DM-4D_M2_REVIEW_CHECKLIST.md) · [DM-4F_M2_FINAL_REVIEW.md](DM-4F_M2_FINAL_REVIEW.md) · [DM-4A_ARCHITECTURE_LOCK.md](../architecture/DM-4A_ARCHITECTURE_LOCK.md) §11 · [10_MEMORY_EVALUATION.md](../architecture/10_MEMORY_EVALUATION.md) §1–§3
 
 ---
 

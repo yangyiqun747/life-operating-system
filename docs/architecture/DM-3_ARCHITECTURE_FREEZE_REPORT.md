@@ -7,7 +7,7 @@
 - [docs/architecture/08_MEMORY_SYSTEM.md](docs/architecture/08_MEMORY_SYSTEM.md) v4 — Memory System Architecture
 - [docs/architecture/09_MEMORY_GOVERNANCE.md](docs/architecture/09_MEMORY_GOVERNANCE.md) v1 — Memory Governance
 - [docs/architecture/10_MEMORY_EVALUATION.md](docs/architecture/10_MEMORY_EVALUATION.md) v1 — Memory Evaluation Architecture
-- `SPRINT5.1_IMPLEMENTATION_REPORT.md` — Sprint 5.1 Implementation Report
+- [SPRINT5.1_IMPLEMENTATION_REPORT.md](../implementation/SPRINT5.1_IMPLEMENTATION_REPORT.md) — Sprint 5.1 Implementation Report
 - Current backend implementation (models, API, services)
 
 ---

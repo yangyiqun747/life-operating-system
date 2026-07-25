@@ -1589,7 +1589,7 @@ These constraints CANNOT be violated by PR-2:
 | C6 | Describe-Don't-Label for all content | [§2.4](../architecture/08_MEMORY_SYSTEM_DESIGN.md#24-memory-types--the-9-canonical-types) |
 | C7 | Source tracking for all L3 memories | [§2.7](../architecture/08_MEMORY_SYSTEM_DESIGN.md#27-source-tracking--the-transparency-chain) |
 | C9 | No circular deps: services don't import engine (for storage) | [§6.3](../architecture/08_MEMORY_SYSTEM_DESIGN.md#63-dependency-direction-no-circular-dependencies) |
-| C10 | `eval-user-*` prefix for evaluation user IDs | [DM-6 Contract](../DM-6_MEMORY_BENCHMARK_CONTRACT.md) |
+| C10 | `eval-user-*` prefix for evaluation user IDs | [DM-6 Contract](../architecture/DM-6_MEMORY_BENCHMARK_CONTRACT.md) |
 
 ---
 

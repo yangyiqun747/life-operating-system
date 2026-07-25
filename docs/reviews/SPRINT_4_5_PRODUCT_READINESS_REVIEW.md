@@ -173,7 +173,7 @@ ThemeExtractor → PatternFinder → ReflectionEngine → ReflectionFormatter
 
 ### 3.5 之前 Sprint 5 计划的修正
 
-[Sprint 5 Architecture Plan](SPRINT5_ARCHITECTURE_PLAN.md) 中规划了 P8（Memory Read Path）作为 Sprint 5 的第三阶段。这个决策需要修正。
+[Sprint 5 Architecture Plan](../implementation/SPRINT5_ARCHITECTURE_PLAN.md) 中规划了 P8（Memory Read Path）作为 Sprint 5 的第三阶段。这个决策需要修正。
 
 **原计划的问题：**
 
