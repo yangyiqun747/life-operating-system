@@ -74,9 +74,9 @@ DM-4A is the **final pre-implementation verification gate**. It performs an exha
 
 | Document | Version | Lines | Role |
 |----------|---------|-------|------|
-| [08_MEMORY_SYSTEM.md](docs/architecture/08_MEMORY_SYSTEM.md) | v4 (post-DM-3B) | 2,548 | Ground truth — Memory data model, retrieval, prompt integration |
-| [09_MEMORY_GOVERNANCE.md](docs/architecture/09_MEMORY_GOVERNANCE.md) | v1 (post-DM-3B) | 2,169 | Governance spec — lifecycle, approval, user control, maintenance |
-| [10_MEMORY_EVALUATION.md](docs/architecture/10_MEMORY_EVALUATION.md) | v1 (post-DM-3B) | 1,915 | Evaluation spec — pipeline, metrics, benchmarks, regression |
+| [08_MEMORY_SYSTEM.md](08_MEMORY_SYSTEM.md) | v4 (post-DM-3B) | 2,548 | Ground truth — Memory data model, retrieval, prompt integration |
+| [09_MEMORY_GOVERNANCE.md](09_MEMORY_GOVERNANCE.md) | v1 (post-DM-3B) | 2,169 | Governance spec — lifecycle, approval, user control, maintenance |
+| [10_MEMORY_EVALUATION.md](10_MEMORY_EVALUATION.md) | v1 (post-DM-3B) | 1,915 | Evaluation spec — pipeline, metrics, benchmarks, regression |
 
 ### 2.3 Authority Rules
 
@@ -421,7 +421,7 @@ Zero instances of deprecated names found.
 
 ### 10.1 R1 — M1/M2 Scale Tables in 08 §7.3 [BLOCKING]
 
-**Location:** [08_MEMORY_SYSTEM.md](docs/architecture/08_MEMORY_SYSTEM.md), §7.3, M1 and M2 rubric tables.
+**Location:** [08_MEMORY_SYSTEM.md](08_MEMORY_SYSTEM.md), §7.3, M1 and M2 rubric tables.
 
 **Current (incorrect):**
 
@@ -497,7 +497,7 @@ Zero instances of deprecated names found.
 
 ### 10.2 R2 — Exit Criteria Thresholds in 08 §8.2 [BLOCKING]
 
-**Location:** [08_MEMORY_SYSTEM.md](docs/architecture/08_MEMORY_SYSTEM.md), §8.2, Exit Criteria.
+**Location:** [08_MEMORY_SYSTEM.md](08_MEMORY_SYSTEM.md), §8.2, Exit Criteria.
 
 **Current (incorrect):**
 
@@ -515,7 +515,7 @@ Zero instances of deprecated names found.
 
 ### 10.3 R3 — File Count in 10 §7.3 [NON-BLOCKING]
 
-**Location:** [10_MEMORY_EVALUATION.md](docs/architecture/10_MEMORY_EVALUATION.md), §7.3.
+**Location:** [10_MEMORY_EVALUATION.md](10_MEMORY_EVALUATION.md), §7.3.
 
 **Current (incorrect):**
 
@@ -542,7 +542,7 @@ Zero instances of deprecated names found.
 
 ### 10.4 R4 — Cleanup Endpoint in 10 §3.4 [NON-BLOCKING]
 
-**Location:** [10_MEMORY_EVALUATION.md](docs/architecture/10_MEMORY_EVALUATION.md), §3.4.
+**Location:** [10_MEMORY_EVALUATION.md](10_MEMORY_EVALUATION.md), §3.4.
 
 **Current (incorrect):**
 
@@ -840,11 +840,11 @@ Per DM-3A/DM-3B scope — these documents were read during verification but not 
 
 | Document | Reason |
 |----------|--------|
-| `DM-3_ARCHITECTURE_FREEZE_REPORT.md` | Source document — historical record |
-| `DM-3A_ARCHITECTURE_RECONCILIATION.md` | Approved ADRs — governing authority |
-| `DM-3B_DOCUMENTATION_SYNCHRONIZATION.md` | DM-3B deliverable — historical record |
-| `SPRINT5.1_IMPLEMENTATION_REPORT.md` | Implementation report — read-only |
-| `SPRINT5_1_IMPLEMENTATION_WORK_BREAKDOWN.md` | Work breakdown — reference |
+| [DM-3_ARCHITECTURE_FREEZE_REPORT.md](DM-3_ARCHITECTURE_FREEZE_REPORT.md) | Source document — historical record |
+| [DM-3A_ARCHITECTURE_RECONCILIATION.md](DM-3A_ARCHITECTURE_RECONCILIATION.md) | Approved ADRs — governing authority |
+| [DM-3B_DOCUMENTATION_SYNCHRONIZATION.md](../reviews/DM-3B_DOCUMENTATION_SYNCHRONIZATION.md) | DM-3B deliverable — historical record |
+| [SPRINT5.1_IMPLEMENTATION_REPORT.md](../implementation/SPRINT5.1_IMPLEMENTATION_REPORT.md) | Implementation report — read-only |
+| [SPRINT5_1_IMPLEMENTATION_WORK_BREAKDOWN.md](../implementation/SPRINT5_1_IMPLEMENTATION_WORK_BREAKDOWN.md) | Work breakdown — reference |
 | `DM-4_DESIGN.md` | DM-4 analyzer design — reference |
 | `08_HOPE_ENGINE_V2_CONTRACT.md` | Pre-dates Memory system |
 | All `backend/` files | Implementation code — not architecture |

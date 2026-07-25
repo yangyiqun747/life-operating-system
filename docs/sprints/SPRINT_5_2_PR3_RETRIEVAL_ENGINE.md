@@ -1381,7 +1381,7 @@ Before declaring PR-3 complete, run a manual retrieval check against the seed me
 | **C5** | Memory injection budget ≤ 900 tokens total | [08 §5.4](../architecture/08_MEMORY_SYSTEM_DESIGN.md#54-maximum-injected-memories) | Budget enforcement at L3≤400, L2≤300 |
 | **C6** | Describe-Don't-Label rule | [08 §1.3](../architecture/08_MEMORY_SYSTEM_DESIGN.md#13-the-trust-formula) | N/A — PR-3 doesn't generate content |
 | **C7** | Source tracking for all L3 | [08 §4.1](../architecture/08_MEMORY_SYSTEM_DESIGN.md#41-core-memory-table) | N/A — PR-3 reads, doesn't write |
-| **C8** | CQE benchmark v1 is validation gate | [DM-6 Contract §9](../DM-6_MEMORY_BENCHMARK_CONTRACT.md) | M1 ≥ 0.70, M2 ≥ 0.65 target |
+| **C8** | CQE benchmark v1 is validation gate | [DM-6 Contract §9](../architecture/DM-6_MEMORY_BENCHMARK_CONTRACT.md) | M1 ≥ 0.70, M2 ≥ 0.65 target |
 | **C9** | No circular dependencies | [08 §6.3](../architecture/08_MEMORY_SYSTEM_DESIGN.md#63-dependency-direction) | Agent → Service → DB (one way) |
 | **C10** | Signal weights frozen until PR-6 | [08 §5.1](../architecture/08_MEMORY_SYSTEM_DESIGN.md#51-the-retrieval-pipeline) | 0.45 / 0.30 / 0.25 fixed |
 

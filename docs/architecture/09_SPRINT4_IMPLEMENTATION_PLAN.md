@@ -5,7 +5,7 @@
 **Date:** 2026-07-16
 **Sprint Duration:** 1.5 weeks (Week 1–2 of V2)
 **Contract Reference:** [08_HOPE_ENGINE_V2_CONTRACT.md](08_HOPE_ENGINE_V2_CONTRACT.md)
-**Design Reference:** [HOPE_INTELLIGENCE_CORE_V2_DESIGN.md](../../HOPE_INTELLIGENCE_CORE_V2_DESIGN.md) §7 (Safety Layer), §12 (Service Layer)
+**Design Reference:** [HOPE_INTELLIGENCE_CORE_V2_DESIGN.md](HOPE_INTELLIGENCE_CORE_V2_DESIGN.md) §7 (Safety Layer), §12 (Service Layer)
 
 ---
 

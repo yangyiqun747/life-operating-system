@@ -16,7 +16,7 @@ All 30 change orders from DM-3A §7 have been applied to the three architecture 
 
 ## 2. Change Summary by Document
 
-### 2.1 [08_MEMORY_SYSTEM.md](docs/architecture/08_MEMORY_SYSTEM.md) — 3 Changes
+### 2.1 [08_MEMORY_SYSTEM.md](../architecture/08_MEMORY_SYSTEM.md) — 3 Changes
 
 | # | Section | Change | ADR |
 |---|---------|--------|-----|
@@ -24,7 +24,7 @@ All 30 change orders from DM-3A §7 have been applied to the three architecture 
 | 08-2 | §7.3 | Renamed M1 heading: "Memory Relevance" → "Memory Recall (记忆召回率)". Renamed M2 heading: "Memory Accuracy" → "Memory Precision (记忆精确度)". | ADR-001 |
 | 08-3 | §7.6 | Quality Gate table updated: M1 → "Memory Recall" (≥0.70), M2 → "Memory Precision" (≥0.65). | ADR-001 |
 
-### 2.2 [09_MEMORY_GOVERNANCE.md](docs/architecture/09_MEMORY_GOVERNANCE.md) — 10 Changes
+### 2.2 [09_MEMORY_GOVERNANCE.md](../architecture/09_MEMORY_GOVERNANCE.md) — 10 Changes
 
 | # | Section | Change | ADR |
 |---|---------|--------|-----|
@@ -40,7 +40,7 @@ All 30 change orders from DM-3A §7 have been applied to the three architecture 
 | 09-10 | §3.2.1 | **Candidate flow verified:** Already used `status = 'pending_review'` — no change needed. | ADR-004 |
 | — | §2.3, §4.3 | **`previous_version_id` direction fixed:** Two additional occurrences corrected (line 317 "旧→新" → "新→旧", line 530 rule clarified). | ADR-009 |
 
-### 2.3 [10_MEMORY_EVALUATION.md](docs/architecture/10_MEMORY_EVALUATION.md) — 17 Changes
+### 2.3 [10_MEMORY_EVALUATION.md](../architecture/10_MEMORY_EVALUATION.md) — 17 Changes
 
 | # | Section | Change | ADR |
 |---|---------|--------|-----|
@@ -168,9 +168,9 @@ Per DM-3A instructions ("Do NOT modify implementation. Only reconcile architectu
 
 | Document | Reason |
 |----------|--------|
-| `DM-3_ARCHITECTURE_FREEZE_REPORT.md` | Source document — read-only |
-| `DM-3A_ARCHITECTURE_RECONCILIATION.md` | Approved ADRs — read-only |
-| `SPRINT5.1_IMPLEMENTATION_REPORT.md` | Implementation report — read-only |
+| [DM-3_ARCHITECTURE_FREEZE_REPORT.md](../architecture/DM-3_ARCHITECTURE_FREEZE_REPORT.md) | Source document — read-only |
+| [DM-3A_ARCHITECTURE_RECONCILIATION.md](../architecture/DM-3A_ARCHITECTURE_RECONCILIATION.md) | Approved ADRs — read-only |
+| [SPRINT5.1_IMPLEMENTATION_REPORT.md](../implementation/SPRINT5.1_IMPLEMENTATION_REPORT.md) | Implementation report — read-only |
 | `backend/db/models/memory_candidate.py` | Implementation code — deferred to IMP-1 (Sprint 5.2) |
 | `backend/api/conversation.py` | Implementation code — deferred to IMP-3 (Sprint 5.2) |
 | All other `backend/` files | Implementation code — out of scope |

@@ -2,9 +2,9 @@
 
 **Date:** 2026-07-21
 **Reviewer:** CTO / Design Authority
-**Milestone:** M2 — Memory Evaluation Core (DM-4_MILESTONE_EXECUTION_PLAN.md §5)
+**Milestone:** M2 — Memory Evaluation Core ([DM-4_MILESTONE_EXECUTION_PLAN.md](../implementation/DM-4_MILESTONE_EXECUTION_PLAN.md) §5)
 **Budget:** 39h, 5 SP, 4 PRs
-**Review Basis:** DM-4A_ARCHITECTURE_LOCK.md §11 · 10_MEMORY_EVALUATION.md §1–§3 · DM-4_MILESTONE_EXECUTION_PLAN.md §5
+**Review Basis:** [DM-4A_ARCHITECTURE_LOCK.md](../architecture/DM-4A_ARCHITECTURE_LOCK.md) §11 · [10_MEMORY_EVALUATION.md](../architecture/10_MEMORY_EVALUATION.md) §1–§3 · [DM-4_MILESTONE_EXECUTION_PLAN.md](../implementation/DM-4_MILESTONE_EXECUTION_PLAN.md) §5
 
 ---
 

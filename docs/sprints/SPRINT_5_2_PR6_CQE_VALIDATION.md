@@ -4,7 +4,7 @@
 **Date:** 2026-07-25
 **Author:** CTO / Design Authority
 **Predecessors:** PR-1 (Models) ✅ · PR-2 (Storage) ✅ · PR-3 (Retrieval) ✅ · PR-4 (Engine Integration) ✅ · PR-5 (User Controls) ✅
-**DM-6 Contract:** FROZEN — `DM-6_MEMORY_BENCHMARK_CONTRACT.md`
+**DM-6 Contract:** FROZEN — [DM-6_MEMORY_BENCHMARK_CONTRACT.md](../architecture/DM-6_MEMORY_BENCHMARK_CONTRACT.md)
 **Architecture Basis:** `docs/architecture/08_MEMORY_SYSTEM_DESIGN.md` §8 (CQE Integration)
 **Budget:** 8h · 5 SP
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Implemented **M4 Memory Continuity** metric according to DM-5_M3_IMPLEMENTATION_CONTRACT.md. M4 is a session-aware metric that evaluates cross-session continuity and long-term understanding.
+Implemented **M4 Memory Continuity** metric according to [DM-5_M3_IMPLEMENTATION_CONTRACT.md](../architecture/DM-5_M3_IMPLEMENTATION_CONTRACT.md). M4 is a session-aware metric that evaluates cross-session continuity and long-term understanding.
 
 ---
 

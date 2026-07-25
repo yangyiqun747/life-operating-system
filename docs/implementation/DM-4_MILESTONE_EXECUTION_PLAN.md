@@ -85,7 +85,7 @@ This plan splits all remaining DM-4 implementation work — architecture complia
 | A-2 | `backend/tests/test_regression/test_analyzer.py` | 65 test cases | 8h |
 | | | **Subtotal** | **20h** |
 
-### 2.3 Sprint 5.1.x (from SPRINT5_1_IMPLEMENTATION_WORK_BREAKDOWN.md)
+### 2.3 Sprint 5.1.x (from [SPRINT5_1_IMPLEMENTATION_WORK_BREAKDOWN.md](SPRINT5_1_IMPLEMENTATION_WORK_BREAKDOWN.md))
 
 | Phase | Tasks | Effort |
 |-------|-------|--------|

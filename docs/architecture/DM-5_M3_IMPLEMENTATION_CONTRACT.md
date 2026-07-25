@@ -4,7 +4,7 @@
 **Author:** CTO / Design Authority
 **Status:** Architecture FROZEN — Implementation Contract
 **Predecessors:** M1 (Evaluation Runner) ✅ · M2 (Memory Evaluation Core) ✅
-**Reference:** DM-4A_ARCHITECTURE_LOCK.md §3, §8 · 10_MEMORY_EVALUATION.md §5 · DM-4J M2 Final Review
+**Reference:** [DM-4A_ARCHITECTURE_LOCK.md](DM-4A_ARCHITECTURE_LOCK.md) §3, §8 · [10_MEMORY_EVALUATION.md](10_MEMORY_EVALUATION.md) §5 · [DM-4J M2 Final Review](../reviews/DM-4J_M2_FINAL_REVIEW.md)
 
 ---
 

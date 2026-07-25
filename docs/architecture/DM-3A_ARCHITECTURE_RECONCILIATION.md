@@ -6,10 +6,10 @@
 **Scope:** Cross-document architecture reconciliation — resolves all DM-3 blocking issues
 **Inputs:**
 - [DM-3_ARCHITECTURE_FREEZE_REPORT.md](DM-3_ARCHITECTURE_FREEZE_REPORT.md) — 3 blocking issues + 8 required revisions
-- [docs/architecture/08_MEMORY_SYSTEM.md](docs/architecture/08_MEMORY_SYSTEM.md) v4 — ground truth
-- [docs/architecture/09_MEMORY_GOVERNANCE.md](docs/architecture/09_MEMORY_GOVERNANCE.md) v1
-- [docs/architecture/10_MEMORY_EVALUATION.md](docs/architecture/10_MEMORY_EVALUATION.md) v1
-- [SPRINT5.1_IMPLEMENTATION_REPORT.md](SPRINT5.1_IMPLEMENTATION_REPORT.md) — current implementation state
+- [08_MEMORY_SYSTEM.md](08_MEMORY_SYSTEM.md) v4 — ground truth
+- [09_MEMORY_GOVERNANCE.md](09_MEMORY_GOVERNANCE.md) v1
+- [10_MEMORY_EVALUATION.md](10_MEMORY_EVALUATION.md) v1
+- [SPRINT5.1_IMPLEMENTATION_REPORT.md](../implementation/SPRINT5.1_IMPLEMENTATION_REPORT.md) — current implementation state
 - `backend/db/models/memory.py`, `backend/db/models/memory_candidate.py` — implemented models
 - `backend/api/memory.py`, `backend/api/conversation.py`, `backend/api/router.py` — implemented APIs
 

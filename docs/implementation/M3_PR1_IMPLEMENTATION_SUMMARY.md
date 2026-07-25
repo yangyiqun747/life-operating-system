@@ -141,7 +141,7 @@ Evaluation tests: 249 passed
 
 ## Remaining M3 Tasks
 
-According to DM-5_M3_IMPLEMENTATION_CONTRACT.md:
+According to [DM-5_M3_IMPLEMENTATION_CONTRACT.md](../architecture/DM-5_M3_IMPLEMENTATION_CONTRACT.md):
 - M3 Memory Importance Calibration
 - M4 Memory Continuity
 - M5 Memory Fading

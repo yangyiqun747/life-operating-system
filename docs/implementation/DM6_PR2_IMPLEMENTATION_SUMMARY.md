@@ -124,4 +124,4 @@ All 17 tests passed:
 - `backend/evaluation/benchmark/data/memory_benchmark_v1.json` — Production benchmark dataset v1 (50 cases)
 - `backend/evaluation/datasets/memory/memory_seed_v1_balanced.json` — Memory seed profile (71 memories)
 - `backend/tests/test_benchmark/test_memory_benchmark_v1.py` — Validation tests (17 tests)
-- `DM6_PR2_IMPLEMENTATION_SUMMARY.md` — Implementation summary
+- [DM6_PR2_IMPLEMENTATION_SUMMARY.md](DM6_PR2_IMPLEMENTATION_SUMMARY.md) — Implementation summary

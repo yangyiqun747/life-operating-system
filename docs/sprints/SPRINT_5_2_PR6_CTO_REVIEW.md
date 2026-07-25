@@ -8,8 +8,8 @@
 - `docs/sprints/SPRINT_5_2_PR6_CQE_VALIDATION_REPORT.md` (Dry-Run Validation Report)
 - `docs/sprints/SPRINT_5_2_PR6_ARCHITECTURE_REVIEW.md` (Architecture Consistency Review)
 - `docs/architecture/08_MEMORY_SYSTEM_DESIGN.md` (FROZEN)
-- `DM-6_MEMORY_BENCHMARK_CONTRACT.md` (FROZEN)
-- `CQE_V1_SYSTEM_ARCHITECTURE.md`
+- [DM-6_MEMORY_BENCHMARK_CONTRACT.md](../architecture/DM-6_MEMORY_BENCHMARK_CONTRACT.md) (FROZEN)
+- [CQE_V1_SYSTEM_ARCHITECTURE.md](../architecture/CQE_V1_SYSTEM_ARCHITECTURE.md)
 - `docs/sprints/SPRINT_5_2_PR5_CTO_REREVIEW.md` (PR-5 APPROVED ✅)
 
 ---
