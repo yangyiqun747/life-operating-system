@@ -1,7 +1,7 @@
 # Sprint 5.1.x — Memory Evaluation Integration
 ## Implementation Work Breakdown
 
-**Architecture Reference:** [10_MEMORY_EVALUATION.md](docs/architecture/10_MEMORY_EVALUATION.md) | [08_MEMORY_SYSTEM.md](docs/architecture/08_MEMORY_SYSTEM.md) | [09_MEMORY_GOVERNANCE.md](docs/architecture/09_MEMORY_GOVERNANCE.md)
+**Architecture Reference:** [10_MEMORY_EVALUATION.md](../architecture/10_MEMORY_EVALUATION.md) | [08_MEMORY_SYSTEM.md](../architecture/08_MEMORY_SYSTEM.md) | [09_MEMORY_GOVERNANCE.md](../architecture/09_MEMORY_GOVERNANCE.md)
 
 **Metric Taxonomy:** M1–M5, G1–G4, C1 (per ADR-001 / 10_MEMORY_EVALUATION.md §5.1)
 

@@ -229,7 +229,7 @@ P6 (DB) → P7 (User) → P8 (Reflection Lite)
 **为什么是第二：** 这是当前最大的未知风险。我们花了 4 个 Sprint 搭建管线，但从未系统性地验证：这条管线产出的对话质量好吗？如果质量不好，Reflection、Memory、Growth Mirror 都建立在脆弱的对话质量基础上。
 
 **具体做什么：**
-- 执行 [Sprint 4 Runtime Validation Plan](docs/architecture/SPRINT4_RUNTIME_VALIDATION_PLAN.md) 的 11 个安全场景
+- 执行 [Sprint 4 Runtime Validation Plan](../architecture/SPRINT4_RUNTIME_VALIDATION_PLAN.md) 的 11 个安全场景
 - 新增 10-15 个对话质量测试场景（非安全维度）：
   - 日常倾诉（用户讲工作压力）→ Hope 是否体现 Listener 50%？
   - 寻求建议（用户问职业选择）→ Hope 是否体现 Mentor 30% 但保持试探性？

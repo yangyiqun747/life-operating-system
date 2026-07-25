@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-19
 **Status:** Implementation Complete — Pending CTO Review
-**Reference:** [docs/architecture/08_MEMORY_SYSTEM.md](docs/architecture/08_MEMORY_SYSTEM.md) v4
+**Reference:** [08_MEMORY_SYSTEM.md](../architecture/08_MEMORY_SYSTEM.md) v4
 
 ---
 
